@@ -485,6 +485,8 @@ h3 {
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 0.65rem 0.8rem;
   border-radius: 8px;
   background: rgba(15, 19, 24, 0.55);
