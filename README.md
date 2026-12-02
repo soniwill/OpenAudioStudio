@@ -1,16 +1,47 @@
 # OpenAudioStudio
 
-O OpenAudioEngine é o motor de áudio interativo em C++17 com ABI C. O OpenAudio Studio é a ferramenta de autoria, audição e publicação de bancos em JUCE. O pacote Unity integra os bancos ao jogo e inclui a cena de exemplo `AudioPlayground`, uma demo de áudio 3D em primeira pessoa. O [servidor MCP local do Studio](docs/specs/mcp-server-guide.md) oferece automação de autoria e inspeção da interface.
+Middleware de áudio adaptativo open-source para jogos: motor nativo em C++17 com ABI C (**OpenAudioEngine**), editor visual de autoria e prévia em JUCE (**OpenAudio Studio**), pacote de integração **Unity** com a demo 3D em primeira pessoa **AudioPlayground** e [servidor MCP local](docs/specs/mcp-server-guide.md) para automação.
 
-Abra [o manual do Studio e da Unity](docs/manual/index.html) para seguir um exemplo de criação de projeto, publicação de banco e uso no jogo. Para trabalhar no repositório, consulte [AGENTS.md](AGENTS.md), [o índice de capacidades](docs/specs/README.md) e [o blueprint consolidado](docs/legacy/blueprint.md). Registre mudanças em `openspec/changes/`. Os requisitos migrados vivem em `openspec/specs/`.
+- **[Baixar v0.1.0 (Windows x64)](https://github.com/soniwill/OpenAudioStudio/releases/tag/v0.1.0)** — executáveis portáteis prontos para testar sem compilar
+- **[Manual Online (Studio + Unity)](https://soniwill.github.io/OpenAudioStudio/manual/)** — guia completo em português com exemplos passo a passo
+- **[Servidor MCP e Automação](docs/specs/mcp-server-guide.md)** — controle programático e inspeção de interface
 
-Após clonar o repositório, inicialize o JUCE fixado para o Studio.
+![OpenAudio Studio — Interface de Autoria](docs/manual/assets/img/studio-overview.png)
+
+## Teste em 2 minutos (Windows x64)
+
+Não é necessário compilar código nem ter a Unity instalada para testar o editor e a demo 3D. Baixe o pacote desejado na [Release v0.1.0](https://github.com/soniwill/OpenAudioStudio/releases/tag/v0.1.0):
+
+| Arquivo na Release `v0.1.0` | Para que serve | Como executar |
+| --- | --- | --- |
+| `OpenAudioStudio-v0.1.0-windows-x64.zip` (~19,7 MB) | **Editor visual portátil (`OpenAudio Studio.exe`)**, `oae_audio.dll`, `oae_bankc.exe`, manual offline (`F1` / `?`) e projetos de exemplo | Extraia o ZIP e abra `OpenAudio Studio.exe`. Ele já carrega `example_project/project.json` pronto para dar **Play**; você também pode abrir `example_project/audio-playground/playground_project.json` ou `playground_vo_project.json`. |
+| `OpenAudioStudio-AudioPlayground-v0.1.0-windows-x64.zip` (~37,9 MB) | **Demo 3D jogável sem Unity (`AudioPlayground.exe`)** com passos por superfície, áudio 3D direcional, música adaptativa, Scatterer, Snapshot de caverna e diálogo | Extraia o ZIP completo e abra `AudioPlayground.exe`. Use **WASD** + mouse para andar; **1/2/3** trocam o piso; **C** combate; **F** floresta; **V** caverna; **E** dispara as falas. |
+| `OpenAudioUnity-v0.1.0-windows-x64.zip` (~566 KB) | **Pacote Unity (`com.openaudio.core`)** com a DLL nativa Windows x64 já incluída | Extraia em uma pasta do projeto e importe no Unity via **Window → Package Manager → Add package from disk** (`com.openaudio.core/package.json`). |
+| `OpenAudioStudio-v0.1.0-source.zip` (~38,2 MB) | **Código-fonte completo** com JUCE fixado e fontes de áudio da demo (`SHA256SUMS.txt` disponível para conferência) | Opcional para auditoria de código, conformidade AGPL-3.0 ou compilação offline. |
+
+### Requisitos e avisos para o primeiro teste
+
+- **Sistema operacional:** os binários pré-compilados da `v0.1.0` atendem exclusivamente **Windows x64**.
+- **Visual C++ Redistributable:** `OpenAudio Studio.exe`, `oae_audio.dll` e `oae_bankc.exe` dependem do [Microsoft Visual C++ 2015–2022 Redistributable (x64)](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). Instale-o caso o Windows informe ausência de `MSVCP140.dll` ou `VCRUNTIME140.dll`.
+- **Windows Defender SmartScreen:** os executáveis da `v0.1.0` não possuem assinatura digital. Caso apareça *"O Windows protegeu o computador"*, clique em **Mais informações → Executar assim mesmo** e confira os hashes em `SHA256SUMS.txt`.
+- **Live-Linking (Studio ↔ Unity):** a conexão em tempo real na porta `127.0.0.1:7450` funciona no **Unity Editor** ou em **Development Builds** (`#if UNITY_EDITOR || DEVELOPMENT_BUILD`). A demo portátil `AudioPlayground.exe` da `v0.1.0` é compilada sem modo Development e exibe status desconectado na tela.
+- **Manual offline no Studio:** ao abrir `OpenAudio Studio.exe`, pressione **`F1`** ou clique em **`?`** para abrir o manual completo no navegador sem depender de internet.
+
+### Instalar o pacote na Unity
+
+1. Extraia `OpenAudioUnity-v0.1.0-windows-x64.zip` para uma pasta que você possa manter junto ao projeto. No Unity, abra **Window → Package Manager**, selecione **Add package from disk** e escolha `com.openaudio.core/package.json`.
+2. Publique um banco no OpenAudio Studio (`Ctrl+B`) e copie o `.bank` e o respectivo `.bank.catalog.json` para `Assets/StreamingAssets/` do seu jogo.
+3. Adicione `OaeAudioManager` e `StudioBankLoader` à cena, configure o nome do banco no carregador e escolha um evento com `StudioEventEmitter`. Veja o [exercício de primeiro som no manual online](https://soniwill.github.io/OpenAudioStudio/manual/chapters/09-unity-componentes-inspector.html#primeiro-som).
+
+## Compilar e testar a partir do código-fonte
+
+Para desenvolver ou modificar o repositório, consulte [AGENTS.md](AGENTS.md), [o índice de capacidades](docs/specs/README.md) e [o blueprint consolidado](docs/legacy/blueprint.md). Registre mudanças em `openspec/changes/`. Os requisitos migrados vivem em `openspec/specs/`.
+
+Após clonar o repositório, inicialize o JUCE fixado para o Studio:
 
 ```powershell
 git submodule update --init --recursive
 ```
-
-## Compilar e testar
 
 Use CMake 3.25 ou posterior, PowerShell e uma toolchain que ofereça C11 e C++17. No Windows, instale o Visual Studio 2022 Build Tools com a carga de trabalho de C++ para desktop e um Windows SDK. O script procura CMake no PATH e, no Windows, também na instalação do Visual Studio. CMake e CTest devem vir da mesma instalação.
 
@@ -44,11 +75,11 @@ Para preparar as demos da Unity em um clone novo no Windows, execute na raiz:
 ./scripts/unity_test.ps1 -TestPlatform Both
 ```
 
-Os scripts precisam do compilador de bancos `oae_bankc.exe`, gerado pelo build nativo, e preparam os bancos e catálogos em `StreamingAssets`. O modo `-Offline` usa as alternativas locais do gerador de áudio. Use o SDK .NET e um Unity Editor compatível com [a versão do projeto](unity/OpenAudioUnity/ProjectSettings/ProjectVersion.txt). Use `-DotnetOnly` no script de testes para executar apenas a suíte .NET.
+Os scripts precisam do compilador de bancos `oae_bankc.exe`, gerado pelo build nativo, e preparam os bancos e catálogos em `StreamingAssets`. Use o SDK .NET e um Unity Editor compatível com [a versão do projeto](unity/OpenAudioUnity/ProjectSettings/ProjectVersion.txt). Use `-DotnetOnly` no script de testes para executar apenas a suíte .NET.
 
 ## Verificar uma mudança
 
-Com o Git e o CLI do OpenSpec disponíveis, execute na raiz do repositório.
+Com o Git e o CLI do OpenSpec disponíveis, execute na raiz do repositório:
 
 ```powershell
 ./scripts/verify.ps1 -Layer docs
@@ -59,17 +90,15 @@ Com o Git e o CLI do OpenSpec disponíveis, execute na raiz do repositório.
 
 Sem parâmetros, o script identifica as camadas alteradas pelo Git. `-All` executa os gates de documentação, motor, Studio e Unity e é obrigatório antes do arquivamento de uma change. O script retorna `RESULT: OK` (0) em sucesso, `RESULT: FAILED` (1) em falha ou `RESULT: PENDING/BLOCKED` (2) quando um pré-requisito obrigatório do gate completo está indisponível. Uma dispensa de gate para arquivamento exige autorização explícita.
 
-Para criar e renderizar um sistema sem dispositivo, veja a [referência da API C](docs/specs/system-api.md). A [especificação da fila SPSC](docs/specs/spsc-queue.md) inclui seu contrato de concorrência e exemplo.
+Documentação técnica dos contratos do motor:
 
-Para carregar, reproduzir e liberar áudio, consulte o [contrato de sons e canais](docs/specs/T03-sound-contract.md).
-
-Para organizar canais em grupos de mixagem, consulte o [contrato de buses](docs/specs/T04-bus-contract.md).
-
-Para configurar prioridades e o teto de canais processados, consulte o [contrato de vozes](docs/specs/T05-voice-contract.md).
-
-Para pan, fades e reprodução em frames precisos, consulte o [contrato de agendamento](docs/specs/T06-timing-contract.md).
-
-Para inserir efeitos, configurar sidechain e ler Peak/RMS, consulte o [contrato de efeitos e medição](docs/specs/T07-effects-contract.md).
+- [Referência da API C](docs/specs/system-api.md) — criar e renderizar um sistema sem dispositivo
+- [Especificação da fila SPSC](docs/specs/spsc-queue.md) — contrato de concorrência e exemplo
+- [Contrato de sons e canais](docs/specs/T03-sound-contract.md) — carregar, reproduzir e liberar áudio
+- [Contrato de buses](docs/specs/T04-bus-contract.md) — organizar canais em grupos de mixagem
+- [Contrato de vozes](docs/specs/T05-voice-contract.md) — prioridades e teto de canais processados
+- [Contrato de agendamento](docs/specs/T06-timing-contract.md) — pan, fades e reprodução em frames precisos
+- [Contrato de efeitos e medição](docs/specs/T07-effects-contract.md) — inserir efeitos, sidechain e ler Peak/RMS
 
 ## Release portátil para Windows
 
@@ -89,17 +118,7 @@ Para gerar os mesmos arquivos localmente, parta de um checkout limpo com JUCE in
 
 Os ZIPs do Studio e das fontes saem em `build/releases/v0.1.1/`. O pacote Unity sai em `build/unity-releases/v0.1.1/`. No Studio, abra `example_project/audio-playground/playground_project.json` para testar a música e os efeitos, ou `playground_vo_project.json` na mesma pasta para ouvir o diálogo. Os créditos e a origem de cada WAV estão em [AUDIO-CREDITS.md](example_project/audio-playground/AUDIO-CREDITS.md).
 
-### Pacote Unity e demo jogável
-
-Em [Releases](https://github.com/soniwill/OpenAudioStudio/releases), baixe `OpenAudioUnity-<versão>-windows-x64.zip` para integrar o motor em um projeto Unity. O pacote contém `com.openaudio.core` e a DLL `oae_audio.dll` de Windows x64. Ele pode ser usado no Editor para Windows x64 e em builds Windows x64.
-
-1. Extraia o ZIP para uma pasta que você possa manter junto ao projeto. No Unity, abra **Window → Package Manager**, selecione **Add package from disk** e escolha `com.openaudio.core/package.json`.
-2. Publique um banco no OpenAudio Studio e copie o `.bank` e o respectivo `.bank.catalog.json` para `Assets/StreamingAssets/` do seu jogo.
-3. Adicione `OaeAudioManager` e `StudioBankLoader` à cena. Configure o nome do banco no carregador e escolha um evento com `StudioEventEmitter`. Veja o [exercício de primeiro som](docs/manual/chapters/09-unity-componentes-inspector.html#primeiro-som).
-
-Para experimentar a demo sem instalar o Unity Editor, extraia `OpenAudioStudio-AudioPlayground-<versão>-windows-x64.zip`, abra `AudioPlayground.exe` e pressione **E** para ouvir as falas. A demo tem os próprios bancos e inclui os créditos de áudio.
-
-Para recompilar a demo localmente, use o Unity Editor 6000.0.34f1 ativado e o módulo Windows Build Support. Parta de um build Release do Studio. O comando recompila os bancos a partir dos mesmos WAVs versionados, incluindo as três falas Piper:
+Para recompilar o player da demo localmente, use o Unity Editor 6000.0.34f1 ativado e o módulo Windows Build Support a partir de um build Release do Studio:
 
 ```powershell
 ./scripts/build_audio_playground.ps1 -Version v0.1.1
