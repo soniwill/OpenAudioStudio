@@ -37,37 +37,14 @@
         Para projetar um mix equilibrado, você precisa visualizar com precisão cada etapa percorrida pelas amostras de áudio, desde o arquivo no disco até os alto-falantes:
       </p>
 
-      <pre><code>+--------------------------------------------------------------------------+
-|  FLUXO DO SINAL (SIGNAL FLOW) NO OPENAUDIO RUNTIME                       |
-+--------------------------------------------------------------------------+
-|                                                                          |
-|  [ DISCO / RAM ]                                                         |
-|         | Leitura e decodificação PCM                                    |
-|         v                                                                |
-|  [ PISTA DO EVENTO (Track) ]                                             |
-|         | Fader da Pista & Pan Estéreo                                   |
-|         v                                                                |
-|  [ MASTER TRACK DO EVENTO ]                                              |
-|         | Atenuação 3D (Distância, Cones, Envelopment)                   |
-|         | Processadores de Efeito da Instância (EQ, Modulação)           |
-|         v                                                                |
-|  ==================== FRONTEIRA DA INSTÂNCIA ==========================  |
-|         | Roteamento via "Bus Route" (ex: bus:/sfx/armas)                |
-|         v                                                                |
-|  [ SUB-BUS DE CATEGORIA (bus:/sfx/armas) ]                               |
-|         | SOMA PCM de todas as instâncias concorrentes                   |
-|         | Efeitos de Inserção de Barramento (Compressor, EQ)             |
-|         | Multiplicação escalar por VCAs e Snapshots                     |
-|         v                                                                |
-|  [ BUS PAI (bus:/sfx) ]                                                  |
-|         | Soma com outros sub-buses (passos, impactos, veículos)         |
-|         v                                                                |
-|  [ MASTER BUS (bus:/) ]                                                  |
-|         | Soma de SFX, Música, Vozes e UI                                |
-|         | Limiter de Proteção Final (0 dBFS)                             |
-|         v                                                                |
-|  [ HARDWARE DE SAÍDA (Placa de Som / Fones de Ouvido) ]                  |
-+--------------------------------------------------------------------------+</code></pre>
+      <figure class="callout-figure">
+        <div class="callout-stage callout-stage--diagram">
+          <img src="../assets/img/diagram-signal-flow.svg" alt="Diagrama do fluxo do sinal PCM desde o disco e faixas do evento até os sub-buses, Master Bus e saída de áudio">
+        </div>
+        <figcaption class="callout-caption">
+          Fluxo do sinal no OpenAudio Runtime: o processamento local da instância cruza a fronteira de roteamento (<code>Bus Route</code>) para somar-se na hierarquia de barramentos, VCAs e snapshots até o Master Bus.
+        </figcaption>
+      </figure>
 
       <!-- 2. BUSES -->
       <h2 id="buses-teoria">2. O que é um Bus? Soma PCM e Árvore de Mixagem</h2>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 320" width="100%" height="auto">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#00f5d4"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#ffb703"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#38b000"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="320" rx="12" fill="#161719" stroke="#2f3237" stroke-width="2"/>
+  <text x="490" y="36" fill="#f0f2f5" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Exemplo de Máquina de Estados na Timeline (Música Adaptativa)</text>
+
+  <!-- State 1: Exploração (Loop A) -->
+  <rect x="34" y="96" width="216" height="96" rx="10" fill="#202225" stroke="#00f5d4" stroke-width="2"/>
+  <text x="142" y="130" fill="#00f5d4" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Seção Exploração</text>
+  <rect x="98" y="144" width="88" height="24" rx="12" fill="#0f1f1d" stroke="#00f5d4" stroke-width="1"/>
+  <text x="142" y="160" fill="#00f5d4" font-family="Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">Loop A</text>
+
+  <!-- Loop A self-loop arrow -->
+  <path d="M96 96 C96 58, 188 58, 188 92" fill="none" stroke="#00f5d4" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-cyan)"/>
+  <text x="142" y="64" fill="#a0a4ab" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">Repete em loop</text>
+
+  <!-- Transition A -> B -->
+  <line x1="254" y1="144" x2="394" y2="144" stroke="#ffb703" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+  <rect x="260" y="106" width="128" height="26" rx="6" fill="#1c1810" stroke="#ffb703" stroke-width="1"/>
+  <text x="324" y="123" fill="#ffb703" font-family="Consolas, monospace" font-size="11.5" font-weight="700" text-anchor="middle">Combate &gt; 0.6</text>
+  <text x="324" y="166" fill="#a0a4ab" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">Salto Quantizado</text>
+
+  <!-- State 2: Batalha (Loop B) -->
+  <rect x="400" y="96" width="216" height="96" rx="10" fill="#202225" stroke="#ffb703" stroke-width="2"/>
+  <text x="508" y="130" fill="#ffb703" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Seção Batalha</text>
+  <rect x="464" y="144" width="88" height="24" rx="12" fill="#1c1810" stroke="#ffb703" stroke-width="1"/>
+  <text x="508" y="160" fill="#ffb703" font-family="Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">Loop B</text>
+
+  <!-- Return loop B -> A -->
+  <path d="M508 196 L508 242 L142 242 L142 198" fill="none" stroke="#00f5d4" stroke-width="2" marker-end="url(#arr-cyan)"/>
+  <rect x="234" y="229" width="182" height="24" rx="6" fill="#161719" stroke="#2f3237"/>
+  <text x="325" y="245" fill="#00f5d4" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Retorno ao fim do combate</text>
+
+  <!-- Transition B -> Victory -->
+  <line x1="620" y1="144" x2="760" y2="144" stroke="#38b000" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <rect x="622" y="106" width="136" height="26" rx="6" fill="#17241a" stroke="#38b000" stroke-width="1"/>
+  <text x="690" y="123" fill="#7ee787" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">VidaInimigo == 0</text>
+  <text x="690" y="166" fill="#a0a4ab" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">Condição de saída</text>
+
+  <!-- State 3: Clímax / Vitória -->
+  <rect x="766" y="96" width="180" height="96" rx="10" fill="#202225" stroke="#38b000" stroke-width="2"/>
+  <text x="856" y="132" fill="#7ee787" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Marcador</text>
+  <text x="856" y="156" fill="#f0f2f5" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Clímax / Vitória</text>
+
+  <text x="490" y="290" fill="#a0a4ab" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Condições avaliam parâmetros em tempo real; a quantização sincroniza o salto ao próximo Beat ou Bar.</text>
+</svg>

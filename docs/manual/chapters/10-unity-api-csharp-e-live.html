@@ -88,23 +88,23 @@ public class VolumeDoJogo : MonoBehaviour
 
       <div class="callout-box">
         <h3>Evidência visual de conexão e desconexão no transporte</h3>
-        <p>A barra de transporte do OpenAudio Studio altera dinamicamente seu rótulo de telemetria ao negociar o handshake e ao encerrar a sessão:</p>
+        <p>Ao abrir o Studio sem a Unity conectada, a barra de transporte exibe <code>Preview In Sync (Rev N)</code>. Quando uma sessão Live-Linking é estabelecida e posteriormente encerrada, o rótulo de telemetria altera dinamicamente:</p>
         <div style="display:flex; flex-direction:column; gap:12px; margin-top:10px;">
           <div>
             <p><strong>1. Conectado (Play Mode ativo na Unity):</strong> O status exibe o cliente identificado em verde/ciano brilhante (<code>Live: Unity Connected</code>):</p>
             <img src="../assets/img/live-transport-connected.png" alt="Barra de transporte do Studio com status Live: Unity Connected" style="max-width:100%; border:1px solid #333; border-radius:4px;">
           </div>
           <div>
-            <p><strong>2. Desconectado (Saída do Play Mode):</strong> Ao fechar o socket, o status reverte imediatamente para <code>Live: Offline (Local Engine)</code>:</p>
+            <p><strong>2. Desconectado após sessão ativa (Saída do Play Mode):</strong> Ao fechar o socket de uma conexão existente, o status passa a exibir <code>Live: Offline (Local Engine)</code>:</p>
             <img src="../assets/img/live-transport-disconnected.png" alt="Barra de transporte do Studio com status Live: Offline (Local Engine)" style="max-width:100%; border:1px solid #333; border-radius:4px;">
           </div>
         </div>
       </div>
 
       <ol>
-<li>Publique o banco no Studio e copie o <code>.bank</code> e seu catálogo para <code>StreamingAssets</code>. Carregue o banco antes do primeiro disparo. No Audio Manager, ative <strong>Enable Live Linking</strong>, use <code>127.0.0.1</code> e a porta <code>7450</code>. Deixe <strong>Pause On Focus Loss</strong> desmarcado para que o Studio continue visível durante o teste.</li>
-<li>Abra <strong>Diagnostics &amp; Log</strong> no Studio. Ao iniciar, o bridge registra <code>[Live] Live-Linking TCP bridge listening on 127.0.0.1:7450</code> (ou porta indisponível caso outra instância já esteja em execução). Entre em Play Mode e procure a confirmação <code>[Live] Connected to Unity (bank_crc32=..., match=OK).</code>. Se os CRCs diferirem, o Studio registra o aviso <code>[Live] WARNING: Connected to Unity with bank_crc32 mismatch...</code>; publique de novo e copie o mesmo banco para a Unity.</li>
-<li>Com um evento tocando, altere no Studio o fader, pan ou mute de seu barramento. Use <strong>Play</strong>, <strong>Stop</strong> ou <strong>Key Off</strong> no transporte para comparar o controle remoto com a prévia do Studio. Ao publicar com <strong>Build Bank</strong>, o log registra <code>[Build] Starting bank compilation...</code> e, ao concluir, <code>[Build] Bank compiled successfully!</code>; em caso de erro, exibe <code>[Build Error] Exit code: &lt;código&gt;</code> acompanhado do detalhamento do compilador.</li>
+<li>Publique o banco no Studio e copie o <code>.bank</code> e seu catálogo para <code>StreamingAssets</code>. Carregue o banco antes do primeiro disparo. No <code>OaeAudioManager</code> (<strong>OpenAudio Audio Manager</strong>), ative <strong>Enable Live Linking</strong>, use <code>127.0.0.1</code> e a porta <code>7450</code>. Deixe <strong>Pause On Focus Loss</strong> desmarcado para que o Studio continue visível durante o teste.</li>
+<li>Abra a aba <strong>Diagnostics</strong> no Bottom Deck (ou via menu <code>... → Diagnostics &amp; Log (Log)</code>) do Studio. Ao iniciar, o bridge registra <code>[Live] Live-Linking TCP bridge listening on 127.0.0.1:7450</code> (ou porta indisponível caso outra instância já esteja em execução). Entre em Play Mode e procure a confirmação <code>[Live] Connected to Unity (bank_crc32=..., match=OK).</code>. Se os CRCs diferirem, o Studio registra o aviso <code>[Live] WARNING: Connected to Unity with bank_crc32 mismatch...</code>; publique de novo e copie o mesmo banco para a Unity.</li>
+<li>Com um evento tocando, altere no Studio o fader, pan ou mute de seu barramento. Use <strong>Play</strong>, <strong>Stop</strong> ou <strong>Key Off</strong> no transporte para comparar o controle remoto com a prévia do Studio. Ao publicar com <strong>Build Bank [F7]</strong>, o log registra <code>[Build] Starting bank compilation...</code> e, ao concluir, <code>[Build] Bank compiled successfully!</code>; em caso de erro, exibe <code>[Build Error] Exit code: &lt;código&gt;</code> acompanhado do detalhamento do compilador.</li>
 <li>Saia do Play Mode para desconectar. O encerramento de <code>OaeAudioManager</code> (em <code>ShutdownEngine()</code>) fecha o socket TCP ordenadamente. O log do Studio informa <code>[Live] Client disconnected; reverted to local StudioEngine.</code> e a barra de transporte atualiza o status para <code>Live: Offline (Local Engine)</code>, retornando à prévia local sem travar o áudio em reprodução. Salve e republique para levar as alterações ao banco do jogo.</li>
 </ol>
       <p>Para testar a identidade do banco no handshake, passe o CRC da publicação do jogo ao chamar <code>EnableLiveLinking(host, port, bankCrc32)</code>. A conexão automática usa <code>0</code> como CRC desconhecido. O status de conexão, nesse caso, confirma que o cliente respondeu.</p>

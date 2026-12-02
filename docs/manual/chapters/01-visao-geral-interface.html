@@ -51,19 +51,14 @@
         <tbody>
           <tr>
             <td><strong>Trn, Brw, Stg, Ins e Dck</strong></td>
-            <td>Pills de Visibilidade</td>
-            <td><code>Brw</code>, <code>Stg</code>, <code>Ins</code> e <code>Dck</code> mostram ou ocultam Browser, Stage (Timeline), Inspector e Bottom Deck. Já <code>Trn</code> (Transport Bar) é uma barra permanente: alterna entre modo compacto e expandido ou re-encaixa a barra se estiver flutuante. <code>Log</code> (Diagnostics &amp; Log) e <code>Prj</code> (Project Toolbar) ficam no menu overflow <code>...</code>.</td>
+            <td>Pills de Visibilidade (5 pills)</td>
+            <td><code>Brw</code>, <code>Stg</code>, <code>Ins</code> e <code>Dck</code> mostram ou ocultam Browser, Stage (Timeline), Inspector e Bottom Deck. Já <code>Trn</code> (Transport Bar) é uma barra permanente: alterna entre modo compacto e expandido ou re-encaixa a barra se estiver flutuante. Todas as demais ações de visibilidade e layout ficam concentradas no menu overflow <code>...</code>.</td>
           </tr>
           <tr>
-            <td><strong>Menu Overflow (<code>...</code>)</strong></td>
-            <td>Menu da WorkspaceBar</td>
-            <td>Concentra <code>Diagnostics &amp; Log (Log)</code>, <code>Project Toolbar (Prj)</code>, <code>Hide All / Restore</code>, submenu <code>Dock Slots</code>, <code>Delete Custom Preset</code> e <code>Reset Layout</code>.</td>
-          </tr>
-          <tr>
-            <td><strong>Seletor de Templates (Presets)</strong></td>
+            <td><strong>Seletor <code>Preset:</code> (Templates e Presets)</strong></td>
             <td>Menu Suspenso</td>
             <td>
-              Alterna entre arranjos pré-configurados de fábrica:
+              Alterna entre arranjos pré-configurados de fábrica e presets salvos pelo usuário:
               <ul>
                 <li><code>Default (Authoring)</code>: o equilíbrio clássico para autoria completa.</li>
                 <li><code>Stage Focus</code>: amplia a Timeline, mantém o Inspector e recolhe Browser e Bottom Deck.</li>
@@ -72,24 +67,23 @@
             </td>
           </tr>
           <tr>
-            <td><strong>+ Save (Salvar Layout)</strong></td>
+            <td><strong>+ Save Preset</strong></td>
             <td>Botão de Ação</td>
             <td>Salva a geometria, proporções e divisões atuais como um novo layout personalizado em <code>oae_studio_layout.json</code>.</td>
           </tr>
           <tr>
-            <td><strong>Del (Excluir Layout)</strong></td>
-            <td>Botão de Ação</td>
-            <td>Exclui o preset personalizado ativo (templates nativos são protegidos e não podem ser apagados).</td>
-          </tr>
-          <tr>
-            <td><strong>Reset</strong></td>
-            <td>Restauração</td>
-            <td>Retorna a geometria e o posicionamento de todas as divisões ao padrão original de fábrica.</td>
-          </tr>
-          <tr>
-            <td><strong>Dock</strong></td>
-            <td>Menu por painel</td>
-            <td>Escolha o painel e use <strong>Visible</strong> para mostrar ou ocultar. Os itens <strong>Slot:</strong> permitem escolher a região de encaixe ou abrir uma janela flutuante.</td>
+            <td><strong>Menu Overflow (<code>...</code>)</strong></td>
+            <td>Menu da Workspace Bar</td>
+            <td>
+              Reúne os controles adicionais de painéis, encaixe e gerenciamento de presets:
+              <ul>
+                <li><code>Diagnostics &amp; Log (Log)</code> e <code>Project Toolbar (Prj)</code>: alternam a visibilidade do painel de diagnóstico e da barra de projeto.</li>
+                <li><code>Hide All Panels</code> / <code>Restore All Panels</code>: ocultam temporariamente todos os painéis encaixados (modo foco) ou restauram a disposição anterior.</li>
+                <li><code>Dock Slots</code>: submenu por painel para alternar visibilidade, escolher o slot de encaixe ou destacar em janela flutuante.</li>
+                <li><code>Delete Custom Preset</code>: exclui o preset personalizado ativo (templates nativos permanecem protegidos).</li>
+                <li><code>Reset Layout</code>: retorna a geometria e o posicionamento de todas as divisões ao padrão original de fábrica.</li>
+              </ul>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -103,7 +97,7 @@
           <img src="../assets/img/studio-logs-embedded.png" alt="Studio com a aba Diagnostics &amp; Log na barra de abas do Bottom Deck ao lado de 3D Spatializer">
         </div>
         <ul class="callout-legend">
-          <li><strong>1. Topo Modular (Project Toolbar + Transport Bar):</strong> A <code>Project Toolbar</code> (marca <code>OPENAUDIO</code>, <code>New</code>, <code>Open</code>, <code>Save</code>, <code>Build Bank [F7]</code>, <code>?</code> Help) e a <code>Transport Bar</code> (<code>Play</code>, <code>Pause</code>, <code>Stop</code>, <code>Loop</code>, <code>Key Off</code> em 24×24 contorno/tint, readout de timecode/BPM real, status, pill <code>Params (N)</code> e medidor <code>KSystemMeter</code> L/R) ficam lado a lado no topo em 36 px com grip lateral tátil (<code>::</code>).</li>
+          <li><strong>1. Topo Modular (Project Toolbar + Transport Bar):</strong> A <code>Project Toolbar</code> (marca <code>OPENAUDIO</code>, <code>New</code>, <code>Open</code>, <code>Save</code>, <code>Build Bank [F7]</code>, <code>?</code>) e a <code>Transport Bar</code> (<code>Play</code>, <code>Pause</code>, <code>Stop</code>, <code>Loop</code>, <code>Key Off</code> em 24×24 contorno/tint, readout de timecode/BPM real, status, pill <code>Params (N)</code> e medidor <code>KSystemMeter</code> L/R) ficam lado a lado no topo em 36 px com grip lateral tátil (<code>::</code>).</li>
           <li><strong>2. Navegador do Projeto (Esquerda):</strong> Cabeçalho único <code>BROWSER</code> (24 px), 4 abas (<code>Events</code>, <code>Snapshots</code>, <code>Buses</code> com <code>VCAs</code>, <code>Assets</code>), busca e lista fixa <code>PROJECT PARAMETERS (N)</code> no rodapé.</li>
           <li><strong>3. Stage Central:</strong> Cabeçalho <code>STAGE</code> (24 px), <code>StageModeHeader</code> (38 px) com seletor centralizado <code>[ Timeline | Layers ]</code>, sub-barra exclusiva de Snap/Zoom no modo <code>Timeline</code>, faixa retrátil <code>LIVE PARAMS</code> e pistas ou <code>LayerStackView</code> com máscara plana.</li>
           <li><strong>4. Inspetor (Direita):</strong> Cabeçalho único <code>PROPERTY INSPECTOR</code> com cadeado <code>Lock</code> e cards <code>ValueBox</code> (<code>Clip</code>, <code>Track</code>, <code>MÁSCARA &amp; TRANSIÇÃO</code> contextual e <code>Event</code>).</li>
@@ -129,16 +123,16 @@
 
       <h3 id="layout-logs">Mantenha os logs visíveis enquanto trabalha</h3>
       <figure class="callout-figure">
-        <div class="callout-stage"><img src="../assets/img/studio-logs-independent.png" alt="Inspector da altura inteira à direita e painel Diagnostics &amp; Log abaixo do Effects Rack"></div>
-        <figcaption class="callout-caption">O Inspector ocupa a coluna direita. À esquerda, o log de compilação permanece visível abaixo de <strong>Effects Rack</strong>.</figcaption>
+        <div class="callout-stage"><img src="../assets/img/studio-logs-independent.png" alt="Inspector da altura inteira à direita e painel Diagnostics &amp; Log abaixo da aba Effect Chain"></div>
+        <figcaption class="callout-caption">O Inspector ocupa a coluna direita. À esquerda, o log de compilação permanece visível abaixo da aba <strong>Effect Chain</strong>.</figcaption>
       </figure>
       <ol>
-        <li>Parta do preset <strong>Default (Authoring)</strong>. Use <strong>Ins</strong>, <strong>Dck</strong> e <strong>Log</strong> na Workspace Bar caso algum painel esteja oculto.</li>
+        <li>Parta do preset <strong>Default (Authoring)</strong>. Use <strong>Ins</strong> e <strong>Dck</strong> na Workspace Bar caso algum painel esteja oculto, ou habilite <strong>Diagnostics &amp; Log (Log)</strong> no menu <code>...</code>.</li>
         <li>Arraste a aba <strong>Inspector</strong> para a borda direita externa do workspace. Solte quando o destaque cobrir a coluna direita inteira.</li>
-        <li>Arraste a aba <strong>Diagnostics &amp; Log</strong> para a borda inferior do <strong>Bottom Deck</strong>. Solte quando o destaque limitar o novo painel à largura do Deck.</li>
-        <li>Alterne entre <strong>Mixer Deck</strong> e <strong>Effects Rack</strong>. O log deve continuar visível abaixo do Deck, com o Inspector ocupando toda a altura útil à direita.</li>
+        <li>Arraste a aba <strong>Diagnostics</strong> para a borda inferior do <strong>Bottom Deck</strong>. Solte quando o destaque limitar o novo painel à largura do Deck.</li>
+        <li>Alterne entre as abas <strong>Mixer</strong>, <strong>Effect Chain</strong>, <strong>Logic Conditions</strong>, <strong>Playlist</strong>, <strong>3D Spatializer</strong> e <strong>Parameters (N)</strong>. O log deve continuar visível abaixo do Deck, com o Inspector ocupando toda a altura útil à direita.</li>
       </ol>
-      <p>Use <strong>+ Save</strong> e dê um nome ao arranjo para recuperá-lo pelo seletor. <strong>Hide All</strong> e <strong>Restore</strong> ocultam e reexibem a disposição atual. Para voltar ao arranjo de fábrica, use <strong>Reset</strong>.</p>
+      <p>Use <strong>+ Save Preset</strong> e dê um nome ao arranjo para recuperá-lo pelo seletor <code>Preset:</code>. No menu <code>...</code>, <strong>Hide All Panels</strong> e <strong>Restore All Panels</strong> ocultam e reexibem os painéis atuais; para voltar ao arranjo de fábrica, use <strong>Reset Layout</strong>.</p>
 
       <h2>4. Atalhos Globais Essenciais</h2>
       <table>
@@ -220,7 +214,7 @@
           </tr>
           <tr>
             <td><code>studio_trigger_control</code></td>
-            <td>Alterna abas do Bottom Deck e aciona botões da interface, como <code>Log</code> na Workspace Bar.</td>
+            <td>Alterna abas do Bottom Deck e aciona controles da interface, como visibilidade de painéis ou comandos da Workspace Bar.</td>
           </tr>
           <tr>
             <td><code>studio_move_clip</code></td>
@@ -241,7 +235,7 @@
         </tbody>
       </table>
       <p>
-        Para desenvolvedores e engenheiros de áudio que desejam integrar o Studio aos seus assistentes locais, o servidor pode ser iniciado via CLI com o argumento <code>--mcp</code> (comunicação via stdio JSON-RPC) ou via WebSocket local na porta <code>7451</code>.
+        Para desenvolvedores e engenheiros de áudio que desejam integrar o Studio aos seus assistentes locais, o servidor embutido atende requisições via <strong>TCP JSON-RPC local</strong> na porta padrão <code>127.0.0.1:7451</code> (personalizável via <code>--mcp-port=&lt;porta&gt;</code>) ou quando iniciado com o argumento <code>--mcp</code>.
       </p>
 
       <div class="chapter-footer">

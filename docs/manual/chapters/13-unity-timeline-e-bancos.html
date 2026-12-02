@@ -22,7 +22,7 @@
 
       <ol>
 <li>Com Audio Manager e banco carregado, prepare uma Timeline Asset ligada a um Playable Director na cena.</li>
-<li>No editor da Timeline, clique com o botão direito na lista de faixas e adicione a faixa <strong>Audio (OAE)</strong> (<code>OaeEventTrack</code>). Arraste ou crie um clipe <code>OaeEventClip</code> na faixa. No Inspector do clipe, escolha um evento incluído no banco carregado — por exemplo <code>event:/sfx/coin</code> se publicou o projeto de exemplo — e posicione o clipe em <code>1 s</code>.</li>
+<li>No editor da Timeline, clique com o botão direito na lista de faixas e adicione a faixa <strong>Oae Event Track</strong> (classe <code>OaeEventTrack</code>). Arraste ou crie um clipe <code>OaeEventClip</code> na faixa. No Inspector do clipe, escolha um evento incluído no banco carregado — por exemplo <code>event:/sfx/coin</code> se publicou o projeto de exemplo — e posicione o clipe em <code>1 s</code>.</li>
 <li>Entre em Play Mode e inicie o Director. O evento deve disparar exatamente quando o playhead da sequência entrar no clipe (<code>OnClipEnter()</code>). Mova o clipe para <code>2 s</code> na régua e confirme que o disparo acompanha a nova posição; teste também o controle <strong>Volume</strong> do Inspector em <code>1</code> e <code>0.5</code> para confirmar a atenuação de 6 dB.</li>
 <li>Com um evento sustentado (como <code>event:/music/theme</code> ou <code>event:/sfx/charge_sustain_async</code>), compare o campo <strong>Stop Mode</strong>:
   <ul>
@@ -33,7 +33,7 @@
 <li>Para testar <strong>Parameter Curves</strong>, clique em <strong>+</strong> em Parameter Curves no Inspector, escreva o nome de um parâmetro (ex.: <code>Intensity</code> ou <code>MasterVolume</code>) e desenhe a curva de animação em segundos relativos ao clipe. Durante a reprodução, <code>OnClipEvaluate()</code> aplica os valores interpolados a cada quadro ao evento ativo.</li>
 </ol>
       <h2 id="loading">Carregamento sob demanda</h2>
-      <figure class="callout-figure manual-photo"><div class="callout-stage"><img src="../assets/img/unity-bank-loader.svg" alt="Inspector do Bank Loader com um banco configurado"><span class="manual-highlight" aria-hidden="true" style="left:2%;top:40%;width:97%;height:14%"></span></div><figcaption class="callout-caption">O Bank Loader ilustra a carga a partir de StreamingAssets. O exemplo abaixo usa a API para manter um banco de conteúdo sob demanda.</figcaption></figure>
+      <figure class="callout-figure manual-photo"><div class="callout-stage"><img src="../assets/img/unity-bank-loader.svg" alt="Inspector do Bank Loader com um banco configurado"><span class="manual-highlight" aria-hidden="true" style="left:1.5%;top:31.5%;width:97%;height:22.5%"></span></div><figcaption class="callout-caption">O Bank Loader ilustra a carga a partir de StreamingAssets. O exemplo abaixo usa a API para manter um banco de conteúdo sob demanda.</figcaption></figure>
       <p>Guarde áudio específico de fase em um banco de conteúdo. Carregue o Master antes dos bancos dependentes. Use um único <code>OaeBankReferenceManager</code> por sistema. Cada <code>AcquireBankAsync</code> bem-sucedido pede um <code>ReleaseBank</code> com a mesma chave. Duas aquisições da mesma chave compartilham a carga. Depois da última liberação, o banco pode ser descarregado. Pare e libere suas instâncias antes de soltar a última referência.</p>
       <pre><code>using var bancos = new OaeBankReferenceManager(sistema);
 var banco = await bancos.AcquireBankAsync(&quot;bonus&quot;, _ =&gt;

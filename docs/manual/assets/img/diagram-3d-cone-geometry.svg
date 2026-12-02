@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" width="100%" height="auto">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#00f5d4"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#ff7b72"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="440" rx="12" fill="#161719" stroke="#2f3237" stroke-width="2"/>
+  <text x="490" y="34" fill="#f0f2f5" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Geometria do Ensaio 3D na Unity (Frente vs. Costas)</text>
+
+  <!-- Left Polar Top-Down Canvas (center = 270, 232, radius = 136) -->
+  <rect x="26" y="52" width="490" height="362" rx="10" fill="#121417" stroke="#2f3237" stroke-width="1.5"/>
+
+  <!-- Distance circle (d = 4 m) -->
+  <circle cx="270" cy="232" r="136" fill="none" stroke="#2b3340" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Outer Zone / Rear semicircle (>180 deg) -->
+  <path d="M 134 232 A 136 136 0 0 0 406 232 Z" fill="rgba(255, 123, 114, 0.08)" stroke="#ff7b72" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Outer Cone (180 deg = top semicircle) -->
+  <path d="M 270 232 L 134 232 A 136 136 0 0 1 406 232 Z" fill="rgba(255, 183, 3, 0.14)" stroke="#ffb703" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+  <!-- Inner Cone (90 deg = +-45 deg around +Z upward) -->
+  <path d="M 270 232 L 173.8 135.8 A 136 136 0 0 1 366.2 135.8 Z" fill="rgba(0, 245, 212, 0.20)" stroke="#00f5d4" stroke-width="2"/>
+
+  <!-- Cone labels inside diagram -->
+  <text x="270" y="150" fill="#00f5d4" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Inner Cone (90°)</text>
+  <text x="182" y="202" fill="#ffb703" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Outer (180°)</text>
+  <text x="358" y="202" fill="#ffb703" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Outer (180°)</text>
+
+  <!-- +Z Forward Axis and -Z Rear Axis -->
+  <line x1="270" y1="210" x2="270" y2="108" stroke="#00f5d4" stroke-width="2" marker-end="url(#arr-cyan)"/>
+  <text x="282" y="122" fill="#00f5d4" font-family="Consolas, monospace" font-size="11" font-weight="700">+Z</text>
+  <line x1="270" y1="254" x2="270" y2="352" stroke="#ff7b72" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-coral)"/>
+
+  <!-- Listener Frente (0, 0, 4) -->
+  <rect x="190" y="64" width="160" height="36" rx="6" fill="#0f1f1d" stroke="#00f5d4" stroke-width="2"/>
+  <text x="270" y="80" fill="#00f5d4" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Listener (Frente)</text>
+  <text x="270" y="94" fill="#f0f2f5" font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">(0, 0, 4) · d = 4 m</text>
+
+  <!-- Emitter Center (0, 0, 0) -->
+  <rect x="206" y="212" width="128" height="40" rx="6" fill="#202225" stroke="#ffb703" stroke-width="2"/>
+  <text x="270" y="229" fill="#ffb703" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" text-anchor="middle">EMISSOR</text>
+  <text x="270" y="245" fill="#f0f2f5" font-family="Consolas, monospace" font-size="11" text-anchor="middle">(0, 0, 0)</text>
+
+  <!-- Listener Costas (0, 0, -4) -->
+  <rect x="190" y="362" width="160" height="36" rx="6" fill="#241b1d" stroke="#ff7b72" stroke-width="2"/>
+  <text x="270" y="378" fill="#ff7b72" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Listener (Costas)</text>
+  <text x="270" y="392" fill="#f0f2f5" font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">(0, 0, -4) · d = 4 m</text>
+
+  <!-- Right Column: Readout Cards -->
+  <!-- Card 1: Front -->
+  <rect x="536" y="52" width="416" height="108" rx="8" fill="#202225" stroke="#00f5d4" stroke-width="1.5"/>
+  <text x="556" y="78" fill="#00f5d4" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">1. Posição Frontal — (0, 0, 4)</text>
+  <text x="556" y="102" fill="#f0f2f5" font-family="Consolas, monospace" font-size="12">Distance = 4.0 m   |   EventConeAngle = 0°</text>
+  <text x="556" y="124" fill="#7ee787" font-family="Consolas, monospace" font-size="12" font-weight="700">Ganho do Cone = 1.0 (0 dB)</text>
+  <text x="556" y="144" fill="#a0a4ab" font-family="Segoe UI, sans-serif" font-size="11">Dentro do cone interno: energia integral (pico medido: 0,5750).</text>
+
+  <!-- Card 2: Emitter -->
+  <rect x="536" y="178" width="416" height="108" rx="8" fill="#202225" stroke="#ffb703" stroke-width="1.5"/>
+  <text x="556" y="204" fill="#ffb703" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">2. Parâmetros do Emissor — (0, 0, 0)</text>
+  <text x="556" y="228" fill="#f0f2f5" font-family="Consolas, monospace" font-size="12">Orientação: +Z   |   Rolloff: Linear (1..20 m)</text>
+  <text x="556" y="250" fill="#ffb703" font-family="Consolas, monospace" font-size="12">Cone Inner: 90°  ·  Cone Outer: 180°</text>
+  <text x="556" y="270" fill="#a0a4ab" font-family="Segoe UI, sans-serif" font-size="11">Cone Outer Gain = 0.25 (−12 dB atrás da zona de transição).</text>
+
+  <!-- Card 3: Back -->
+  <rect x="536" y="304" width="416" height="110" rx="8" fill="#202225" stroke="#ff7b72" stroke-width="1.5"/>
+  <text x="556" y="330" fill="#ff7b72" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">3. Posição Traseira — (0, 0, -4)</text>
+  <text x="556" y="354" fill="#f0f2f5" font-family="Consolas, monospace" font-size="12">Distance = 4.0 m   |   EventConeAngle = 180°</text>
+  <text x="556" y="376" fill="#ff7b72" font-family="Consolas, monospace" font-size="12" font-weight="700">Ganho do Cone = 0.25 (−12 dB)</text>
+  <text x="556" y="396" fill="#a0a4ab" font-family="Segoe UI, sans-serif" font-size="11">Atrás do emissor: 1/4 da amplitude frontal (pico medido: 0,1437).</text>
+</svg>

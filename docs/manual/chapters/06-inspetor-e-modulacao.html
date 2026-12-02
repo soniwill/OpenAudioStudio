@@ -45,7 +45,7 @@
             </li>
             <li>
               <span class="legend-num">2</span>
-              <div><strong>Card de Polifonia &amp; Vozes:</strong> Limite de instâncias (<code>Max Inst</code>), política de roubo (<code>Steal Mode</code>: Oldest, Quietest, Fail), janela de <code>Cooldown</code> em ms e tempo de <code>Stop Fade</code>.</div>
+              <div><strong>Card de Polifonia &amp; Vozes:</strong> Limite de instâncias (<code>Max Inst</code>), política de roubo (<code>Steal Mode</code>: <code>oldest</code>, <code>quietest</code>, <code>none</code>), janela de <code>Cooldown</code> em ms e tempo de <code>Stop Fade</code>.</div>
             </li>
             <li>
               <span class="legend-num">3</span>
@@ -277,18 +277,18 @@
       <div class="theory-box box">
         <div class="box-title">O que são Modificadores de Parâmetro?</div>
         <p>
-          Modificadores (<code>PMOD</code>) são comportamentos embutidos nos parâmetros que alteram como o valor do parâmetro é consumido pelas vozes de áudio em tempo real:
+          Modificadores (<code>PMOD</code> no formato técnico — sem badge literal <code>PMOD</code> na UI) são comportamentos configurados diretamente no <strong>card do Parâmetro</strong> (selecionando um parâmetro global em <code>PROJECT PARAMETERS</code> no Navegador ou um parâmetro local no Inspetor do evento) que alteram como o valor do parâmetro é consumido pelas vozes de áudio em tempo real:
         </p>
       </div>
       <ul>
         <li>
-          <strong><code>velocity</code>:</strong> Define a velocidade de mudança do parâmetro por segundo. Com <code>velocity: 0</code>, uma atualização não recebe essa rampa; um valor maior faz o valor caminhar até o novo alvo ao longo do tempo indicado pela taxa.
+          <strong><code>Velocity</code> (<code>velocity</code>):</strong> Define a velocidade de mudança do parâmetro por segundo. Com <code>0</code>, uma atualização não recebe essa rampa; um valor diferente de zero faz o parâmetro caminhar até o novo alvo ao longo do tempo indicado pela taxa.
         </li>
         <li>
-          <strong><code>hold_during_playback</code>:</strong> Mantém, para a instância em reprodução, o valor do parâmetro que ela leu ao iniciar. Compare duas execuções de um sample curto em valores diferentes: com a opção desligada, mudanças podem afetar a instância ativa; ligada, a instância conserva a leitura inicial até terminar.
+          <strong><code>Hold during playback</code> (<code>hold_during_playback</code>):</strong> Mantém, para a instância em reprodução, o valor do parâmetro que ela leu ao iniciar. Compare duas execuções de um sample curto em valores diferentes: com a opção desligada, mudanças podem afetar a instância ativa; ligada, a instância conserva a leitura inicial até terminar.
         </li>
       </ul>
-      <p>Os controles relacionados do parâmetro incluem <strong>Seek Up</strong>, <strong>Seek Down</strong> e <strong>Velocity</strong>; observe a mudança ao automatizar ou alterar o valor durante a audição. Para um instrumento em sustain, confira o passo a passo de <a href="11-tutoriais-praticos.html#async">Async, Sustain Point e Key Off</a>.</p>
+      <p>No card do Parâmetro, os controles exibidos são <strong>Seek Up</strong>, <strong>Seek Down</strong>, <strong>Velocity</strong> e <strong>Hold during playback</strong>; observe o efeito ao automatizar ou alterar o valor durante a audição. Para um instrumento em sustain, confira o passo a passo de <a href="11-tutoriais-praticos.html#async">Async, Sustain Point e Key Off</a>.</p>
 
       <!-- POLIFONIA -->
       <h2>7. Gestão de Polifonia e Cooldown</h2>
@@ -298,7 +298,7 @@
       <ul>
         <li><strong>Max Instances:</strong> Limita a quantidade de vozes simultâneas no jogo todo (ex.: 4 para passos, 6 para tiros).</li>
         <li><strong>Cooldown (ms):</strong> Intervalo mínimo entre disparos (ex.: 50 ms impede que um clique duplo acidental dispare dois sons colados).</li>
-        <li><strong>Steal Mode:</strong> Escolha entre <code>Steal Oldest</code> (rouba a voz mais antiga) ou <code>Steal Quietest</code> (rouba a mais inaudível).</li>
+        <li><strong>Steal Mode:</strong> Escolha entre <code>oldest</code> (rouba a voz mais antiga), <code>quietest</code> (rouba a mais inaudível) ou <code>none</code> (impede roubo quando o limite é atingido).</li>
       </ul>
 
       <div class="chapter-footer">

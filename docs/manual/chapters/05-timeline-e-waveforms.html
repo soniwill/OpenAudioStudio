@@ -108,7 +108,7 @@
         <tbody>
           <tr>
             <td><strong>Single Instrument</strong></td>
-            <td>—</td>
+            <td><code>[SGL]</code></td>
             <td>Reproduz uma amostra de áudio WAV fixa. Renderiza a waveform real com visualização precisa de transientes e silêncios.</td>
           </tr>
           <tr>
@@ -343,8 +343,8 @@
       <div class="purpose-box box">
         <div class="box-title">Passo a Passo: Como testar parâmetros ao vivo na Timeline</div>
         <ol>
-          <li>Selecione um evento que contenha parâmetros vinculados (ex: <code>event:/music/theme</code>).</li>
-          <li>Observe que a fita surge logo acima da régua com o botão <code>[v] LIVE PARAMS (N)</code> e os sliders dos parâmetros contextuais.</li>
+          <li>Selecione um evento que já consuma ao menos um parâmetro (a fita <code>LIVE PARAMS</code> só aparece quando o evento possui parâmetros locais ou referencia parâmetros globais em automações, condições ou <code>Trigger Sheet</code> — por exemplo, após vincular <code>MasterVolume</code> em <code>event:/music/theme</code>, ou em eventos que já usam <code>Intensity</code>/<code>Surface</code>).</li>
+          <li>Quando houver ao menos um parâmetro vinculado, a fita surge logo acima da régua com o botão <code>[v] LIVE PARAMS (N)</code> e os sliders dos parâmetros contextuais.</li>
           <li>Pressione <kbd>Espaço</kbd> ou clique em <strong>Play</strong> na Barra de Transporte para iniciar a reprodução da timeline.</li>
           <li>Enquanto o áudio toca e a agulha avança pelas formas de onda, arraste o slider <code>Intensity</code> ou o seletor <code>Surface</code>. Você ouvirá instantaneamente as automações modulando filtros e volumes em tempo real!</li>
           <li>Dê duplo-clique no fader para voltar ao valor padrão.</li>
@@ -369,7 +369,7 @@
           <strong>Preservação Não-Destrutiva (Round-Trip):</strong> Cada máscara gera e lê diretamente uma curva de automação de <code>volume</code> vinculada ao parâmetro na faixa (com Undo/Redo atômico). Caso a faixa já possua uma curva manual complexa na Timeline, o card exibe o aviso <strong>Curva Personalizada</strong> com o botão <code>Editar na Timeline</code> sem sobrescrever os pontos existentes.
         </li>
         <li>
-          <strong>Camadas de Ajuste (Adjustment Layer):</strong> Efeitos vinculados por parâmetro no evento ou no barramento de destino são destacados no topo da pilha com alternância rápida de bypass e seleção sincronizada com o Inspetor e o <code>EffectChainDeck</code>.
+          <strong>Camadas de Ajuste (<code>Ajuste: &lt;fx&gt;</code>):</strong> Efeitos vinculados por parâmetro no evento ou no barramento de destino são destacados no topo da pilha com o título <code>Ajuste: &lt;fx&gt; (&lt;bus&gt;)</code> e o resumo <code>Camada de Ajuste por parametro</code>, oferecendo alternância rápida de bypass e seleção sincronizada com o Inspetor e a aba <code>Effect Chain</code>.
         </li>
       </ul>
 

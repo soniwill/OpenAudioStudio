@@ -397,7 +397,9 @@ h3 {
 .callout-stage {
   position: relative;
   display: block;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -405,10 +407,27 @@ h3 {
   background: #121417;
 }
 
+.callout-figure--split .callout-stage {
+  margin: 0;
+}
+
 .callout-stage img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+}
+
+.callout-stage--diagram,
+.callout-stage:has(img[src$=".svg"]:not([src*="unity-bank-loader.svg"]):not([src*="unity-eventref.svg"])) {
+  width: 100%;
+}
+
+.callout-stage--diagram .image-zoom,
+.callout-stage:has(img[src$=".svg"]:not([src*="unity-bank-loader.svg"]):not([src*="unity-eventref.svg"])) .image-zoom,
+.callout-stage--diagram img,
+.callout-stage:has(img[src$=".svg"]:not([src*="unity-bank-loader.svg"]):not([src*="unity-eventref.svg"])) img {
+  width: 100%;
 }
 
 .callout-svg {
@@ -659,7 +678,8 @@ th {
 
 .image-zoom {
   display: block;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
   padding: 0;
   border: 0;
   background: transparent;

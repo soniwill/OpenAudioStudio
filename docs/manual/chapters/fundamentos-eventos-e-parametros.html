@@ -91,29 +91,14 @@ AudioSource.PlayClipAtPoint(tiroWav, posicaoArma);</code></pre>
         </p>
       </div>
 
-      <pre><code>+--------------------------------------------------------------------------+
-|  JOGO (Unity / Unreal / C#)                                              |
-|  Emite apenas a intenção semântica:                                      |
-|                                                                          |
-|  EventInstance tiro = AudioSystem.CreateInstance("event:/armas/espingarda"); |
-|  tiro.SetParameter("Ambiente", 0.7f); // 0 = Aberto, 1 = Fechado         |
-|  tiro.Set3DAttributes(posicaoInimigo);                                   |
-|  tiro.Start();                                                           |
-|  tiro.Release(); // Libera assim que o áudio terminar                     |
-+------------------------------------+-------------------------------------+
-                                     |
-                                     v
-+--------------------------------------------------------------------------+
-|  OPENAUDIO RUNTIME (Dentro do Evento)                                    |
-|                                                                          |
-|  [Pista 1: Mecânica]  --> [Multi-Sound: sorteia 1 de 4 cliques metálicos]|
-|  [Pista 2: Explosão]  --> [Single Sound com pitch aleatório +-2 semitons]|
-|  [Pista 3: Eco Cauda] --> [Volume modulado pelo parâmetro "Ambiente"]    |
-|  [Pista 4: Cartucho]  --> [Espera 220ms -> Toca estalo de casulo no solo]|
-|                                                                          |
-|  Polifonia: Máximo 6 vozes. Se exceder: rouba a instância mais antiga.   |
-|  Roteamento: Encaminhado para bus:/sfx/armas                             |
-+--------------------------------------------------------------------------+</code></pre>
+      <figure class="callout-figure">
+        <div class="callout-stage callout-stage--diagram">
+          <img src="../assets/img/diagram-event-runtime-decoupling.svg" alt="Diagrama de desacoplamento semântico entre o código do jogo na Unity e as pistas do OpenAudio Runtime">
+        </div>
+        <figcaption class="callout-caption">
+          O jogo emite intenção semântica (<code>CreateInstance</code>, <code>SetParameter</code>, <code>Set3DAttributes</code>, <code>Start</code>, <code>Release</code>); o evento resolve variações, modulação, polifonia e roteamento em <code>bus:/sfx/armas</code>.
+        </figcaption>
+      </figure>
 
       <!-- 4. DEFINIÇÃO VS INSTÂNCIA -->
       <h2 id="definicao-vs-instancia">4. Definição vs. Instância e Ciclo de Vida</h2>

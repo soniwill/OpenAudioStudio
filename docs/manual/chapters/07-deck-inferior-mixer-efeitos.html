@@ -20,13 +20,13 @@
       <nav aria-label="Nesta página">
         <ul>
           <li><a href="#destacar-paineis">Reordenar, Encaixar e Destacar Abas (Docking)</a></li>
-          <li><a href="#aba1-mixer">Aba 1 — Mixer Deck (Console, Gain Staging e Medição)</a></li>
-          <li><a href="#aba2-effects">Aba 2 — Effects Rack (Os 7 DSPs Nativos Dissecados)</a></li>
-          <li><a href="#aba3-playlist">Aba 3 — Playlist / Weights (Estocástica e Anti-Metralhadora)</a></li>
-          <li><a href="#aba4-logic">Aba 4 — Logic &amp; Triggers (Linha do Tempo Não-Linear e Música Adaptativa)</a></li>
+          <li><a href="#aba1-mixer">Aba 1 — Mixer (Console, Gain Staging e Medição)</a></li>
+          <li><a href="#aba2-effects">Aba 2 — Effect Chain (Os 7 DSPs Nativos Dissecados)</a></li>
+          <li><a href="#aba4-logic">Aba 3 — Logic Conditions (Linha do Tempo Não-Linear e Música Adaptativa)</a></li>
+          <li><a href="#aba3-playlist">Aba 4 — Playlist (Estocástica e Anti-Metralhadora)</a></li>
           <li><a href="#aba5-spatializer">Aba 5 — 3D Spatializer (Psicoacústica e Física Espacial)</a></li>
-          <li><a href="#aba6-diagnostics">Diagnostics &amp; Log</a></li>
-          <li><a href="#aba7-parameters">Aba 7 — Global Parameters (Simulação, Busca e Modificadores)</a></li>
+          <li><a href="#aba7-parameters">Aba 6 — Parameters (N) (Simulação e Modificadores em Tempo Real)</a></li>
+          <li><a href="#aba6-diagnostics">Aba 7 — Diagnostics (Prévia, Publicação e Conexão)</a></li>
           <li><a href="#boas-praticas-deck">Boas Práticas de Engenharia no Deck</a></li>
         </ul>
       </nav>
@@ -38,18 +38,18 @@
       </p>
       <ul>
         <li>
-          <strong>Reordenar abas:</strong> No menu <code>Tabs</code> do deck, utilize <code>Move active tab left</code> ou <code>Move active tab right</code> para organizar as abas na sequência de trabalho desejada.
+          <strong>Reordenar abas:</strong> Clique com o <strong>botão direito</strong> sobre a barra de abas do Bottom Deck e utilize <code>Move active tab left</code> ou <code>Move active tab right</code> para organizar as abas na sequência de trabalho desejada.
         </li>
         <li>
-          <strong>Janelas Destacadas (Pop Out / Dock Back):</strong> Clique no botão <code>Pop Out</code> para transformar a aba ativa (como o Mixer ou o Effects Rack) em uma janela independente e flutuante. Você pode movê-la para um segundo monitor enquanto continua editando a timeline. Ao terminar, clique em <code>Dock Back</code> para devolver o painel à sua posição exata no deck.
+          <strong>Janelas Destacadas (Pop-Out ^ / Dock Back):</strong> Clique no botão <code>Pop-Out ^</code> no cabeçalho do deck para transformar a aba ativa (como <code>Mixer</code> ou <code>Effect Chain</code>) em uma janela independente e flutuante. Você pode movê-la para um segundo monitor enquanto continua editando a timeline. Ao terminar, clique em <code>Dock Back</code> para devolver o painel à sua posição exata no deck.
         </li>
         <li>
-          <strong>Divisão independente de logs:</strong> arraste <strong>Diagnostics &amp; Log</strong> para a borda inferior do Deck para manter as mensagens à vista enquanto usa as outras abas. Veja <a href="01-visao-geral-interface.html#layout-logs">como montar e restaurar esse layout</a>.
+          <strong>Divisão independente de logs:</strong> arraste a aba <strong>Diagnostics</strong> (Diagnostics &amp; Log) para a borda inferior do Deck para manter as mensagens à vista enquanto usa as outras abas. Veja <a href="01-visao-geral-interface.html#layout-logs">como montar e restaurar esse layout</a>.
         </li>
       </ul>
 
-      <!-- ABA 1: MIXER DECK -->
-      <h2 id="aba1-mixer">Aba 1 — Mixer Deck (Console, Gain Staging e Medição)</h2>
+      <!-- ABA 1: MIXER -->
+      <h2 id="aba1-mixer">Aba 1 — Mixer (Console, Gain Staging e Medição)</h2>
       <figure class="callout-figure">
         <div class="callout-stage">
           <img src="../assets/img/deck-tab1-mixer.png" alt="Captura nativa do Mixer Deck com tiras de canal Master, SFX, Music, VCA e barra de Snapshots">
@@ -100,10 +100,10 @@
             <td>O traço sólido representa o pico instantâneo (Sample Peak); o corpo mais denso reflete a potência contínua (RMS).</td>
           </tr>
           <tr>
-            <td><strong>Escala K-System</strong></td>
-            <td>Seletor de calibração de sonoridade acústica profissional (desenvolvido pelo engenheiro Bob Katz).</td>
+            <td><strong>Escala de Medição</strong></td>
+            <td>Seletor de calibração de sonoridade acústica profissional (incluindo o sistema de Bob Katz e EBU R128).</td>
             <td>
-              Alterne entre <strong>dBFS Nominal</strong> (pico digital padrão), <strong>K-12</strong> (jogos rápidos/broadcast), <strong>K-14</strong> (jogos de ação e música moderna) e <strong>K-20</strong> (cinema e jogos cinematográficos de ampla faixa dinâmica).
+              Alterne entre <strong>dBFS Nominal</strong> (pico digital padrão), <strong>K-12</strong> (jogos rápidos/broadcast), <strong>K-14</strong> (jogos de ação e música moderna), <strong>K-20</strong> (cinema e jogos cinematográficos de ampla faixa dinâmica) e <strong>EBU R128 LUFS</strong> (medição de loudness conforme padrão broadcast).
             </td>
           </tr>
           <tr>
@@ -116,103 +116,176 @@
         </tbody>
       </table>
 
-      <!-- ABA 2: EFFECTS RACK -->
-      <h2 id="aba2-effects">Aba 2 — Effects Rack (Os 7 DSPs Nativos Dissecados)</h2>
+      <!-- ABA 2: EFFECT CHAIN -->
+      <h2 id="aba2-effects">Aba 2 — Effect Chain (Os 7 DSPs Nativos Dissecados)</h2>
       <figure class="callout-figure">
         <div class="callout-stage">
-          <img src="../assets/img/studio-effects-configured.png" alt="Effects Rack com lowpass selecionado em bus:/sfx, corte em 1200 Hz e Q em 0.707">
+          <img src="../assets/img/studio-effects-configured.png" alt="Effect Chain com lowpass selecionado em bus:/sfx, corte em 1200 Hz e Q em 0.707">
         </div>
         <figcaption class="callout-caption">
-          O Effects Rack no Bottom Deck: cadeia de inserção sequencial (Insert Chain). O áudio atravessa cada processador da esquerda para a direita.
+          A aba Effect Chain no Bottom Deck: cadeia de inserção sequencial (Insert Chain). O áudio atravessa cada processador da esquerda para a direita.
         </figcaption>
       </figure>
 
       <div class="theory-box box">
         <div class="box-title">O Conceito de Insert Chain (Cadeia de Inserção)</div>
         <p>
-          O processamento de sinal digital (DSP) no OpenAudio Studio funciona em série: o áudio gerado pelo evento (ou somado no barramento) entra no primeiro efeito, sua saída transformada é entregue ao segundo, e assim sucessivamente. A ordem dos efeitos altera profundamente o timbre resultante (por exemplo: aplicar Reverb antes de uma Distorção soa completamente diferente de Distorcer o som e depois enviá-lo ao Reverb!).
+          O processamento de sinal digital (DSP) no OpenAudio Studio funciona em série: o áudio gerado pelo evento (ou somado no barramento) entra no primeiro efeito, sua saída transformada é entregue ao segundo, e assim sucessivamente. A ordem dos efeitos altera profundamente o timbre resultante (por exemplo: aplicar <code>Reverb</code> antes de um <code>Lowpass</code> soa completamente diferente de filtrar as altas frequências no <code>Lowpass</code> e depois enviá-las ao <code>Reverb</code>!).
         </p>
       </div>
 
       <h3>Os 7 Efeitos DSP Nativos e seus Parâmetros</h3>
 
-      <h4>1. EQ3 (Equalizador Paramétrico de 3 Bandas)</h4>
+      <h4>1. EQ3 (Equalizador de 3 Bandas)</h4>
       <p>
-        Permite esculpir a resposta de frequência do som dividindo o espectro em três regiões:
+        Permite esculpir a resposta de frequência do som dividindo o espectro em três regiões com visualização interativa de curva:
       </p>
       <ul>
-        <li><strong>Low Shelf (Graves):</strong> Ganho de -24 dB a +24 dB com corte fixo em 250 Hz. Use para atenuar ruídos de vento ou dar peso a explosões.</li>
-        <li><strong>Mid Peaking (Médios):</strong> Ganho de -24 dB a +24 dB, frequência central varrível de 200 Hz a 8.000 Hz e controle de largura de banda (Q). Essencial para limpar frequências nasais de voz ou dar presença a disparos de fuzil.</li>
-        <li><strong>High Shelf (Agudos):</strong> Ganho de -24 dB a +24 dB com corte em 4.000 Hz. Use para clarear os detalhes de passos ou simular amortecimento de ar.</li>
+        <li><strong>Low Gain (Graves, dB) e Low Xover (Hz):</strong> Ganho de <code>-24 dB</code> a <code>+12 dB</code> e frequência de transição de <code>40 Hz</code> a <code>1.000 Hz</code>. Use para atenuar ruídos de vento ou dar peso a explosões.</li>
+        <li><strong>Mid Gain (Médios, dB):</strong> Ganho de <code>-24 dB</code> a <code>+12 dB</code> atuando entre <code>Low Xover</code> e <code>High Xover</code>. Essencial para limpar frequências nasais de voz ou dar presença a disparos.</li>
+        <li><strong>High Gain (Agudos, dB) e High Xover (Hz):</strong> Ganho de <code>-24 dB</code> a <code>+12 dB</code> e transição de <code>800 Hz</code> a <code>16.000 Hz</code>. Use para clarear detalhes de passos ou simular amortecimento do ar.</li>
       </ul>
 
-      <h4>2. Compressor (+ Sidechain)</h4>
+      <h4>2. Compressor</h4>
       <p>
         Controla a faixa dinâmica do sinal, reduzindo a diferença entre os trechos mais baixos e os mais altos:
       </p>
       <ul>
-        <li><strong>Threshold (Limiar, dB):</strong> O nível acima do qual o compressor começa a atenuar o áudio.</li>
-        <li><strong>Ratio (Proporção):</strong> A intensidade da compressão para sinais que ultrapassam o limiar (ex.: <code>4:1</code> significa que para cada 4 dB que excederem o threshold, apenas 1 dB passa para a saída).</li>
-        <li><strong>Attack (Ataque, ms):</strong> A rapidez com que o compressor age ao detectar um pico (ataques ultra-rápidos de 5 ms controlam transientes; ataques lentos de 50 ms preservam o impacto inicial do tambor ou tiro).</li>
-        <li><strong>Release (Soltura, ms):</strong> O tempo para o ganho retornar ao normal após o sinal baixar do limiar.</li>
-        <li><strong>Sidechain Input:</strong> Permite que o compressor de um barramento (ex: Música) seja acionado pelo áudio de outro canal (ex: Vozes de diálogo), criando o clássico efeito de <em>ducking</em> automático.</li>
+        <li><strong>Threshold (Limiar, dB):</strong> O nível acima do qual o compressor começa a atenuar o áudio (<code>-60.0 dB</code> a <code>0.0 dB</code>).</li>
+        <li><strong>Ratio (Proporção):</strong> A intensidade da compressão para sinais que ultrapassam o limiar (<code>1.0:1</code> a <code>20.0:1</code>; ex.: <code>4:1</code> significa que para cada 4 dB acima do threshold, apenas 1 dB passa para a saída).</li>
+        <li><strong>Attack (Ataque, ms):</strong> A rapidez com que o compressor age ao detectar um pico (<code>0.1 ms</code> a <code>200.0 ms</code>; ataques rápidos controlam transientes e ataques mais lentos preservam o impacto inicial).</li>
+        <li><strong>Release (Soltura, ms):</strong> O tempo para o ganho retornar ao normal após o sinal baixar do limiar (<code>5.0 ms</code> a <code>1000.0 ms</code>).</li>
+        <li><strong>Makeup (Ganho de Compensação, dB):</strong> Ganho aplicado após a compressão (<code>0.0 dB</code> a <code>+24.0 dB</code>) para recuperar a sonoridade média da trilha.</li>
       </ul>
 
       <h4>3. Limiter (Limitador de Pico)</h4>
       <p>
-        Um compressor de proporção infinita ($\infty:1$) com tempo de ataque ultrarrápido, projetado como uma barreira rígida contra ceifamento digital.
+        Um limitador com tempo de ataque ultrarrápido, projetado como uma barreira rígida contra ceifamento digital:
       </p>
       <ul>
-        <li><strong>Ceiling (Teto, dBFS):</strong> O teto máximo absoluto (normalmente regulado em <code>-0.1 dBFS</code> ou <code>-0.5 dBFS</code> para prevenir distorções na conversão analógica de placas de som de jogadores).</li>
-        <li><strong>Release (ms):</strong> Tempo de recuperação da atenuação. Valores entre 80 ms e 200 ms oferecem transparência sem efeito de "bombeamento" (pumping).</li>
+        <li><strong>Ceiling (Teto, dB):</strong> O teto máximo absoluto (<code>-12.0 dB</code> a <code>0.0 dB</code>; normalmente regulado em <code>-0.1 dB</code> ou <code>-0.5 dB</code> para prevenir distorções na saída).</li>
+        <li><strong>Release (ms):</strong> Tempo de recuperação da atenuação (<code>1.0 ms</code> a <code>500.0 ms</code>). Valores entre 80 ms e 200 ms oferecem transparência sem efeito de "bombeamento" (pumping).</li>
+        <li><strong>Lookahead (ms):</strong> Janela de antecipação (<code>0.0 ms</code> a <code>5.0 ms</code>) para conter picos súbitos antes que ultrapassem o teto.</li>
       </ul>
 
-      <h4>4. Reverb (Simulação de Sala e Ambiência Acústica)</h4>
+      <h4>4. Lowpass (Filtro Passa-Baixas)</h4>
+      <p>
+        Atenua as frequências acima da frequência de corte, simulando obstáculos físicos, paredes, água ou amortecimento atmosférico:
+      </p>
+      <ul>
+        <li><strong>Cutoff (Hz):</strong> Frequência de corte de <code>20 Hz</code> a <code>20.000 Hz</code> (ajustável também arrastando diretamente no gráfico de resposta).</li>
+        <li><strong>Q (Ressonância):</strong> Fator de qualidade (<code>0.1</code> a <code>10.0</code>); valores próximos a <code>0.707</code> oferecem curva plana e valores maiores realçam o entorno do corte.</li>
+      </ul>
+
+      <h4>5. Highpass (Filtro Passa-Altas)</h4>
+      <p>
+        Remove frequências graves abaixo da frequência de corte, ideal para limpar estrondos indesejados ou simular rádios e comunicadores:
+      </p>
+      <ul>
+        <li><strong>Cutoff (Hz):</strong> Frequência de corte de <code>20 Hz</code> a <code>20.000 Hz</code> (arrastável no gráfico).</li>
+        <li><strong>Q (Ressonância):</strong> Fator de qualidade (<code>0.1</code> a <code>10.0</code>) que controla a inclinação e o eventual pico na frequência de corte.</li>
+      </ul>
+
+      <h4>6. Reverb (Simulação de Sala e Ambiência Acústica)</h4>
       <p>
         Simula a densidade de reflexões acústicas de um espaço físico tridimensional:
       </p>
       <ul>
-        <li><strong>Room Size (Tamanho da Sala, %):</strong> Varia a dimensão aparente do espaço, desde um quarto pequeno até uma catedral cavernosa.</li>
-        <li><strong>Damp (Amortecimento de Altas Frequências, %):</strong> Simula materiais absorventes (cortinas, madeira, público). Valores altos deixam a cauda do reverb mais escura e opaca.</li>
-        <li><strong>Wet / Dry Mix (%):</strong> Proporção entre o som direto original (Dry) e as reflexões reverberadas (Wet).</li>
+        <li><strong>Room Size:</strong> Varia a dimensão aparente do espaço (<code>0.0</code> a <code>1.0</code>), desde um quarto pequeno até uma catedral cavernosa.</li>
+        <li><strong>Damping:</strong> Amortecimento das altas frequências (<code>0.0</code> a <code>1.0</code>), simulando materiais absorventes (cortinas, madeira, público).</li>
+        <li><strong>Width:</strong> Abertura estéreo das reflexões (<code>0.0</code> mono até <code>1.0</code> estéreo amplo).</li>
       </ul>
 
-      <h4>5. Delay (Ecos Temporizados)</h4>
+      <h4>7. Delay (Ecos Temporizados)</h4>
       <p>
         Cria repetições discretas do sinal no tempo:
       </p>
       <ul>
-        <li><strong>Delay Time (Tempo de Atraso, ms):</strong> Intervalo entre o som original e suas repetições (ex.: 250 ms para ecos naturais de desfiladeiro).</li>
-        <li><strong>Feedback (%):</strong> Quantidade do sinal atrasado que é devolvida à entrada. Valores altos geram dezenas de repetições contínuas.</li>
-        <li><strong>Dry / Wet (%):</strong> Balanço entre o som original e as repetições ecoadas.</li>
+        <li><strong>Time (ms):</strong> Intervalo entre o som original e suas repetições (<code>1.0 ms</code> a <code>2000.0 ms</code>; ex.: 250 ms para ecos naturais).</li>
+        <li><strong>Feedback:</strong> Quantidade do sinal atrasado devolvida à entrada (<code>0.0</code> a <code>0.95</code>); valores altos geram várias repetições contínuas.</li>
       </ul>
 
-      <h4>6. Chorus (Modulação Estéreo e Duplicação)</h4>
-      <p>
-        Modula micro-atrasos e micro-variações de afinação para criar a ilusão de múltiplos emissores tocando em uníssono.
-      </p>
-      <ul>
-        <li><strong>Rate (Frequência de Modulação, Hz):</strong> Velocidade da oscilação do LFO (Low Frequency Oscillator).</li>
-        <li><strong>Depth (Profundidade, ms):</strong> Amplitude da variação temporal; cria corpo, textura e sensação de largura no campo estéreo.</li>
-      </ul>
+      <!-- ABA 3: LOGIC CONDITIONS -->
+      <h2 id="aba4-logic">Aba 3 — Logic Conditions (Linha do Tempo Não-Linear e Música Adaptativa)</h2>
+      <figure class="callout-figure">
+        <div class="callout-stage">
+          <img src="../assets/img/studio-logic-configured.png" alt="Região de transição com destino B, condição MasterVolume de 0.4 a 0.8, quantização Beat e crossfade de 100 ms">
+        </div>
+        <figcaption class="callout-caption">
+          A região de 300 a 1200 ms leva ao marcador <strong>B</strong> na próxima batida quando <code>MasterVolume</code> está no intervalo selecionado. O crossfade dura 100 ms.
+        </figcaption>
+      </figure>
 
-      <h4>7. Distortion / Saturation (Saturação Harmônica)</h4>
-      <p>
-        Aplica funções não-lineares de transferência na forma de onda, gerando novos harmônicos que aumentam a percepção de peso e agressividade.
-      </p>
-      <ul>
-        <li><strong>Drive (%):</strong> Nível de sobrecarga da entrada. Cria desde um calor analógico sutil até distorção pesada de laser ou voz robótica.</li>
-        <li><strong>Tone (Frequência):</strong> Filtro tonal para moldar se a distorção ressalta agudos cortantes ou graves encorpados.</li>
-      </ul>
+      <div class="theory-box box">
+        <div class="box-title">O Tempo Não-Linear na Música Adaptativa</div>
+        <p>
+          A Timeline do evento continua avançando, mas itens lógicos podem repetir uma região ou solicitar uma transição para um marcador de destino. Uma condição pode permitir ou bloquear o salto; a quantização escolhe quando efetuar uma transição permitida.
+        </p>
+      </div>
 
-      <!-- ABA 3: PLAYLIST / WEIGHTS -->
-      <h2 id="aba3-playlist">Aba 3 — Playlist / Weights (Estocástica e Anti-Metralhadora)</h2>
+      <figure class="callout-figure">
+        <div class="callout-stage callout-stage--diagram">
+          <img src="../assets/img/diagram-timeline-state-machine.svg" alt="Diagrama de máquina de estados na Timeline com Exploração Loop A, transição condicional para Batalha Loop B e marcador Clímax/Vitória">
+        </div>
+        <figcaption class="callout-caption">
+          Máquina de estados musical na Timeline: regiões de loop e saltos condicionais quantizados ligam Exploração, Batalha e Clímax sem cortes abruptos.
+        </figcaption>
+      </figure>
+
+      <h3>Componentes da Aba Logic Conditions</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Elemento Lógico</th>
+            <th>Comportamento no Runtime</th>
+            <th>Aplicação Musical / Sonora</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Loop Region</strong></td>
+            <td>Faz o cursor de reprodução voltar ao início da região ao atingir o ponto final.</td>
+            <td>Manter uma base instrumental ou som contínuo (vento, motor) tocando indefinidamente.</td>
+          </tr>
+          <tr>
+            <td><strong>Transition Marker / Region</strong></td>
+            <td>Item lógico que referencia um <em>Destination marker</em>; uma região também possui início e comprimento.</td>
+            <td>Indicar o ponto ou o intervalo no qual a transição pode ocorrer.</td>
+          </tr>
+          <tr>
+            <td><strong>Quantization (Quantização)</strong></td>
+            <td>Adia uma transição permitida até a próxima batida (<code>Beat</code>) ou início de compasso (<code>Bar</code>); valor imediato executa sem espera musical.</td>
+            <td>Impede que a música mude fora de tempo, preservando o ritmo e a métrica musical.</td>
+          </tr>
+          <tr>
+            <td><strong>Transition Crossfade (ms)</strong></td>
+            <td>Define a duração de crossfade usada na transição.</td>
+            <td>Garante transições imperceptíveis e fluidas entre temas musicais diferentes.</td>
+          </tr>
+          <tr>
+            <td><strong>Sustain Point</strong></td>
+            <td>Pausa o avanço do cursor na posição exata até que o código emita o sinal de <code>KeyOff</code>.</td>
+            <td>Sons de armas com carregamento (Charge): sustenta o zumbido até o jogador soltar o gatilho.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="example-box box">
+        <div class="box-title">Configurar e testar uma região de transição</div>
+        <ol>
+          <li>Abra uma cópia de <code>example_project/project.json</code> e selecione <code>event:/music/theme</code>. Clique com o botão direito na régua para criar um <strong>Marker</strong> de destino em uma posição diferente e dê a ele o nome <code>destino</code>.</li>
+          <li>Na posição de origem, crie <strong>Transition Region</strong> pelo menu da régua. Selecione-a nesta aba, escolha <code>destino</code> em <strong>Destination marker</strong> e adicione uma condição em <code>MasterVolume</code> com <strong>Minimum (inclusive)</strong> <code>0.4</code> e <strong>Maximum (inclusive)</strong> <code>0.8</code>.</li>
+          <li>Defina <strong>Quantization</strong> como <code>Beat</code> e <strong>Crossfade (ms)</strong> como <code>100</code>. Na prévia, confirme o salto com <code>MasterVolume</code> dentro do intervalo; fora dele, confirme o avanço normal sem salto. Para uma lista já preenchida, veja <a href="#aba3-playlist">Playlist</a> e o <a href="11-tutoriais-praticos.html#logic-transition">passo a passo completo</a>.</li>
+        </ol>
+      </div>
+
+      <!-- ABA 4: PLAYLIST -->
+      <h2 id="aba3-playlist">Aba 4 — Playlist (Estocástica e Anti-Metralhadora)</h2>
       <figure class="callout-figure">
         <div class="callout-stage">
           <img src="../assets/img/studio-playlist-configured.png" alt="Playlist em Random (weighted) com uma entrada de sample de peso 80 e uma entrada EVT de peso 20">
         </div>
         <figcaption class="callout-caption">
-          Aba Playlist / Weights: gerenciamento estocástico de multi-instrumentos. Cada amostra possui forma de onda, afinação individual, ganho e peso probabilístico.
+          Aba Playlist: gerenciamento estocástico de multi-instrumentos. Cada amostra possui forma de onda, afinação individual, ganho e peso probabilístico.
         </figcaption>
       </figure>
 
@@ -256,90 +329,12 @@
         </p>
       </div>
 
-      <!-- ABA 4: LOGIC & TRIGGERS -->
-      <h2 id="aba4-logic">Aba 4 — Logic &amp; Triggers (Linha do Tempo Não-Linear e Música Adaptativa)</h2>
-      <figure class="callout-figure">
-        <div class="callout-stage">
-          <img src="../assets/img/studio-logic-configured.png" alt="Região de transição com destino B, condição MasterVolume de 0.4 a 0.8, quantização Beat e crossfade de 100 ms">
-        </div>
-        <figcaption class="callout-caption">
-          A região de 300 a 1200 ms leva ao marcador <strong>B</strong> na próxima batida quando <code>MasterVolume</code> está no intervalo selecionado. O crossfade dura 100 ms.
-        </figcaption>
-      </figure>
-
-      <div class="theory-box box">
-        <div class="box-title">O Tempo Não-Linear na Música Adaptativa</div>
-        <p>
-          A Timeline do evento continua avançando, mas itens lógicos podem repetir uma região ou solicitar uma transição para um marcador de destino. Uma condição pode permitir ou bloquear o salto; a quantização escolhe quando efetuar uma transição permitida.
-        </p>
-      </div>
-
-      <pre><code>+--------------------------------------------------------------------------+
-|  EXEMPLO DE MÁQUINA DE ESTADOS NA TIMELINE                               |
-+--------------------------------------------------------------------------+
-|                                                                          |
-|  [Seção Exploração (Loop A)] =======( Condição: Combate > 0.6 )========> |
-|            ^                                       |                     |
-|            | Repete em loop                        v (Salto Quantizado)  |
-|            +----------------------- [Seção Batalha (Loop B)]             |
-|                                                    |                     |
-|                                       ( Condição: VidaInimigo == 0 )     |
-|                                                    v                     |
-|                                     [Marcador Clímax / Vitória]          |
-+--------------------------------------------------------------------------+</code></pre>
-
-      <h3>Componentes da Aba Logic &amp; Triggers</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Elemento Lógico</th>
-            <th>Comportamento no Runtime</th>
-            <th>Aplicação Musical / Sonora</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Loop Region</strong></td>
-            <td>Faz o cursor de reprodução voltar ao início da região ao atingir o ponto final.</td>
-            <td>Manter uma base instrumental ou som contínuo (vento, motor) tocando indefinidamente.</td>
-          </tr>
-          <tr>
-            <td><strong>Transition Marker / Region</strong></td>
-            <td>Item lógico que referencia um <em>Destination marker</em>; uma região também possui início e comprimento.</td>
-            <td>Indicar o ponto ou o intervalo no qual a transição pode ocorrer.</td>
-          </tr>
-          <tr>
-            <td><strong>Quantization (Quantização)</strong></td>
-            <td>Adia uma transição permitida até a próxima batida (<code>Beat</code>) ou início de compasso (<code>Bar</code>); valor imediato executa sem espera musical.</td>
-            <td>Impede que a música mude fora de tempo, preservando o ritmo e a métrica musical.</td>
-          </tr>
-          <tr>
-            <td><strong>Transition Crossfade (ms)</strong></td>
-            <td>Define a duração de crossfade usada na transição.</td>
-            <td>Garante transições imperceptíveis e fluidas entre temas musicais diferentes.</td>
-          </tr>
-          <tr>
-            <td><strong>Sustain Point</strong></td>
-            <td>Pausa o avanço do cursor na posição exata até que o código emita o sinal de <code>KeyOff</code>.</td>
-            <td>Sons de armas com carregamento (Charge): sustenta o zumbido até o jogador soltar o gatilho.</td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="example-box box">
-        <div class="box-title">Configurar e testar uma região de transição</div>
-        <ol>
-          <li>Abra uma cópia de <code>example_project/project.json</code> e selecione <code>event:/music/theme</code>. Clique com o botão direito na régua para criar um <strong>Marker</strong> de destino em uma posição diferente e dê a ele o nome <code>destino</code>.</li>
-          <li>Na posição de origem, crie <strong>Transition Region</strong> pelo menu da régua. Selecione-a nesta aba, escolha <code>destino</code> em <strong>Destination marker</strong> e adicione uma condição em <code>MasterVolume</code> com <strong>Minimum (inclusive)</strong> <code>0.4</code> e <strong>Maximum (inclusive)</strong> <code>0.8</code>.</li>
-          <li>Defina <strong>Quantization</strong> como <code>Beat</code> e <strong>Crossfade (ms)</strong> como <code>100</code>. Na prévia, confirme o salto com <code>MasterVolume</code> dentro do intervalo; fora dele, confirme o avanço normal sem salto. Para uma lista já preenchida, veja <a href="#aba3-playlist">Playlist / Weights</a> e o <a href="11-tutoriais-praticos.html#logic-transition">passo a passo completo</a>.</li>
-        </ol>
-      </div>
-
       <!-- ABA 5: 3D SPATIALIZER -->
-      <h2 id="aba5-spatializer">3D Spatializer — testar distância e posição</h2>
+      <h2 id="aba5-spatializer">Aba 5 — 3D Spatializer — testar distância e posição</h2>
       <p>O painel aplica seus ajustes à instância de prévia local enquanto está visível. Para testar o cone direcional no jogo, configure o <a href="09-unity-componentes-inspector.html#listener">emissor e o listener na Unity</a>.</p>
       <figure class="callout-figure">
         <div class="callout-stage">
-          <img src="../assets/img/studio-spatializer-configured.png" alt="Prévia local com o emissor à direita do centro e leitura de 13.9 metros e 32 por cento de ganho">
+          <img src="../assets/img/studio-spatializer-configured.png" alt="Prévia local com o emissor à direita do centro e leitura de 14.1 metros e 31 por cento de ganho">
         </div>
         <figcaption class="callout-caption">
           Aba 3D Spatializer: simulação acústica espacial. Visualize o posicionamento do emissor no radar e configure atenuação por distância, cones direcionais e dispersão sonora.
@@ -384,43 +379,18 @@
         <li>Com o emissor próximo e lateral, aumente <strong>Sound Size</strong> e <strong>Min Extent</strong>. O panorama deve ficar menos extremo. Use <strong>Stop</strong>, desative <strong>Loop</strong> e volte o emissor ao centro ao terminar.</li>
       </ol>
 
-      <!-- ABA 6: DIAGNOSTICS & LOG -->
-      <h2 id="aba6-diagnostics">Diagnostics &amp; Log — prévia, publicação e conexão</h2>
-      <p>Use <strong>Log</strong> na Workspace Bar caso o painel esteja oculto. Quando embutido, selecione sua aba no Deck. Quando encaixado separadamente, abra o painel pelo cabeçalho <strong>Diagnostics &amp; Log</strong>.</p>
-      <figure class="callout-figure">
-        <div class="callout-stage">
-          <img src="../assets/img/deck-tab6-diagnostics.png" alt="Diagnostics &amp; Log embutido no Deck com mensagens da prévia">
-        </div>
-        <figcaption class="callout-caption">
-          Diagnostics &amp; Log embutido no Bottom Deck. As mensagens registram a operação que o Studio executou.
-        </figcaption>
-      </figure>
-
-      <h3>O que procurar nas mensagens</h3>
-      <ul>
-        <li>
-          <strong>Publicação:</strong> ao acionar <strong>Build Bank</strong>, procure <code>[Build] Starting bank compilation...</code> seguido de <code>[Build] Bank compiled successfully!</code>. Se aparecer <code>[Build Error]</code>, leia o diagnóstico com o código de saída e os detalhes do erro antes de conferir os <a href="02-projetos-e-publicacao.html#publicar">arquivos de saída</a>.
-        </li>
-        <li>
-          <strong>Prévia:</strong> <code>[Preview] Live preview hot swapped.</code> indica que uma nova prévia foi instalada em memória. <code>[Preview Build Error]</code> indica que a reconstrução falhou. Confira o diagnóstico para localizar o campo ou arquivo que precisa de correção.
-        </li>
-        <li>
-          <strong>Live-Linking:</strong> o bridge anuncia <code>[Live] Live-Linking TCP bridge listening on 127.0.0.1:7450</code>. Procure <code>[Live] Connected to &lt;cliente&gt; (bank_crc32=..., match=OK).</code> ao entrar em Play Mode e <code>[Live] Client disconnected; reverted to local StudioEngine.</code> ao sair (retornando a <code>Live: Offline (Local Engine)</code>). Na Unity, veja as vozes em tempo real no <a href="09-unity-componentes-inspector.html#overlay">Diagnostics Overlay</a> (<kbd>F9</kbd>). O profiler contínuo do Studio segue pendente para etapas futuras.
-        </li>
-      </ul>
-
       <!-- ABA 6: PARAMETERS (N) -->
       <h2 id="aba7-parameters">Aba 6 — Parameters (N) — Simulação e Modificadores em Tempo Real</h2>
       <p>
-        A aba <strong>Parameters (N)</strong> (índice 6 do Bottom Deck, entre <em>3D Spatializer</em> e <em>Diagnostics</em>) fornece uma central dedicada para inspecionar, simular e modular todos os parâmetros globais do projeto em tempo real, de forma completamente desacoplada de eventos específicos. Você pode acessá-la diretamente pelo cabeçalho do deck ou clicando no pill <code>Params (N)</code> da barra de transporte.
+        A aba <strong>Parameters (N)</strong> (índice 6 do Bottom Deck, entre <em>3D Spatializer</em> e <em>Diagnostics</em>, com título interno <code>GLOBAL PARAMETERS DECK</code>) fornece uma central dedicada para inspecionar, simular e modular todos os parâmetros globais do projeto em tempo real, de forma completamente desacoplada de eventos específicos. Você pode acessá-la diretamente pelo cabeçalho do deck ou clicando no pill <code>Params (N)</code> da barra de transporte.
       </p>
 
       <figure class="callout-figure">
         <div class="callout-stage">
-          <img src="../assets/img/deck-tab7-parameters.png" alt="Aba Global Parameters embutida no Bottom Deck com barra de busca, filtros e cards especializados">
+          <img src="../assets/img/deck-tab7-parameters.png" alt="Aba Parameters (N) embutida no Bottom Deck com barra de busca, filtros e cards especializados">
         </div>
         <figcaption class="callout-caption">
-          Aba 7 — Global Parameters no Bottom Deck: controle unificado de simulação com cards adaptativos para parâmetros contínuos, discretos e rotulados (botoeira segmentada com estado ativo em destaque), além de telemetria de física em tempo real (velocity, seek, hold) e botão de pop-out flutuante.
+          Aba 6 — Parameters (N) no Bottom Deck: controle unificado de simulação com cards adaptativos para parâmetros contínuos, discretos e rotulados (botoeira segmentada com estado ativo em destaque), além de telemetria em tempo real (velocity, seek, hold) e botão de pop-out flutuante.
         </figcaption>
       </figure>
 
@@ -433,7 +403,7 @@
         <li><strong>Filtro <em>All</em>:</strong> Exibe todos os parâmetros globais declarados no projeto em uma grade panorâmica.</li>
         <li><strong>Filtro <em>Used in Event</em>:</strong> Isola instantaneamente apenas os parâmetros globais que possuem curvas de automação, modulações ou condições no evento atualmente selecionado na Timeline.</li>
         <li><strong>Filtro <em>Modified</em>:</strong> Exibe exclusivamente os parâmetros cujos valores atuais na sessão de audição foram alterados em relação ao seu <code>default_value</code>, facilitando identificar o que foi modificado durante o teste.</li>
-        <li><strong>Botão <em>Reset All to Default</em>:</strong> Restaura com um único clique todos os parâmetros globais aos seus valores padrão de fábrica.</li>
+        <li><strong>Botão <em>Reset All</em>:</strong> Restaura com um único clique todos os parâmetros globais aos seus valores padrão de fábrica.</li>
       </ul>
 
       <h3>Grade Responsiva e Cards Especializados (<code>GlobalParamCard</code>)</h3>
@@ -467,12 +437,37 @@
       <div class="purpose-box box">
         <div class="box-title">Tutorial Prático: Simulando Variáveis de Mundo no Deck Global</div>
         <ol>
-          <li>Abra o Bottom Deck e clique na aba <strong>Global Parameters</strong> (ou clique no atalho <code>[Params (N)]</code> da Barra de Transporte).</li>
+          <li>Abra o Bottom Deck e clique na aba <strong>Parameters (N)</strong> (ou clique no atalho <code>[Params (N)]</code> da Barra de Transporte).</li>
           <li>Digite <code>wind</code> na caixa de busca ou clique no filtro <strong>Modified</strong> para inspecionar parâmetros alterados.</li>
           <li>Inicie o Play da timeline e clique nas opções de bioma (<code>Forest</code> / <code>Tundra</code>): observe os botões segmentados comutando instantaneamente.</li>
-          <li>Use o botão <strong>Reset All to Default</strong> para restabelecer o estado neutro de todas as variáveis do projeto.</li>
+          <li>Use o botão <strong>Reset All</strong> para restabelecer o estado neutro de todas as variáveis do projeto.</li>
         </ol>
       </div>
+
+      <!-- ABA 7: DIAGNOSTICS -->
+      <h2 id="aba6-diagnostics">Aba 7 — Diagnostics — prévia, publicação e conexão</h2>
+      <p>Use o menu <code>...</code> → <strong>Diagnostics &amp; Log (Log)</strong> na Workspace Bar caso o painel esteja oculto. Quando embutido, selecione a aba <strong>Diagnostics</strong> no Bottom Deck. Quando encaixado separadamente, abra o painel pelo cabeçalho <strong>DIAGNOSTICS &amp; LOG</strong>.</p>
+      <figure class="callout-figure">
+        <div class="callout-stage">
+          <img src="../assets/img/deck-tab6-diagnostics.png" alt="Aba Diagnostics (Diagnostics &amp; Log) embutida no Deck com mensagens da prévia">
+        </div>
+        <figcaption class="callout-caption">
+          Aba Diagnostics (Diagnostics &amp; Log) embutida no Bottom Deck. As mensagens registram a operação que o Studio executou.
+        </figcaption>
+      </figure>
+
+      <h3>O que procurar nas mensagens</h3>
+      <ul>
+        <li>
+          <strong>Publicação:</strong> ao acionar <strong>Build Bank [F7]</strong>, procure <code>[Build] Starting bank compilation...</code> seguido de <code>[Build] Bank compiled successfully!</code>. Se aparecer <code>[Build Error]</code>, leia o diagnóstico com o código de saída e os detalhes do erro antes de conferir os <a href="02-projetos-e-publicacao.html#publicar">arquivos de saída</a>.
+        </li>
+        <li>
+          <strong>Prévia:</strong> <code>[Preview] Live preview hot swapped.</code> indica que uma nova prévia foi instalada em memória. <code>[Preview Build Error]</code> indica que a reconstrução falhou. Confira o diagnóstico para localizar o campo ou arquivo que precisa de correção.
+        </li>
+        <li>
+          <strong>Live-Linking:</strong> o bridge anuncia <code>[Live] Live-Linking TCP bridge listening on 127.0.0.1:7450</code>. Procure <code>[Live] Connected to &lt;cliente&gt; (bank_crc32=..., match=OK).</code> ao entrar em Play Mode e <code>[Live] Client disconnected; reverted to local StudioEngine.</code> ao sair (retornando a <code>Live: Offline (Local Engine)</code>). Na Unity, veja as vozes em tempo real no <a href="09-unity-componentes-inspector.html#overlay">Diagnostics Overlay</a> (<kbd>F9</kbd>). O profiler contínuo do Studio segue pendente para etapas futuras.
+        </li>
+      </ul>
 
       <!-- BOAS PRÁTICAS -->
       <h2 id="boas-praticas-deck">Boas Práticas de Engenharia no Deck</h2>
@@ -480,9 +475,9 @@
         <div class="box-title">Checklist do Sound Designer no Bottom Deck</div>
         <ul>
           <li><strong>Mixer:</strong> Nunca deixe o medidor do Master ultrapassar <code>-0.1 dBFS</code> durante os momentos de maior intensidade sonora do jogo.</li>
-          <li><strong>Effects:</strong> Evite exagerar no tempo de cauda do Reverb em sons que disparam com alta frequência (como tiros rápidos), para não poluir o mix com lama sonora nas frequências médias.</li>
+          <li><strong>Effect Chain:</strong> Evite exagerar no tempo de cauda do Reverb em sons que disparam com alta frequência (como tiros rápidos), para não poluir o mix com lama sonora nas frequências médias.</li>
           <li><strong>Playlist:</strong> Utilize sempre o modo <code>Shuffle</code> ou <code>Random (weighted)</code> com modulação de afinação de ±1 a ±2 semitons para passos e tiros repetitivos.</li>
-          <li><strong>Logic:</strong> Configure sempre tempos de crossfade de pelo menos 100 ms a 300 ms nos marcadores de transição musical para evitar cortes secos de onda.</li>
+          <li><strong>Logic Conditions:</strong> Configure sempre tempos de crossfade de pelo menos 100 ms a 300 ms nos marcadores de transição musical para evitar cortes secos de onda.</li>
           <li><strong>3D Spatializer:</strong> Mantenha o <code>Min Distance</code> alinhado com o tamanho físico real do objeto no jogo (ex: 1 metro para passos, 15 metros para um helicóptero).</li>
         </ul>
       </div>

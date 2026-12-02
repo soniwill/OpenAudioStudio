@@ -47,14 +47,14 @@
           <tr><td><strong>Parameter Sheet (<code>PSHT</code>)</strong></td><td>Vínculo de um instrumento a um parâmetro e subintervalo, configurado pelo Inspector em <code>Trigger Sheet</code>, <code>Sheet Min</code> e <code>Sheet Max</code>.</td><td><a href="05-timeline-e-waveforms.html#parameter-sheets">Cap. 5 — Trigger Sheet</a></td></tr>
           <tr><td><strong>Trigger Sheet</strong></td><td>Seletor de parâmetro local ou global ao qual o instrumento será vinculado. <code>Sheet Min</code> e <code>Sheet Max</code> definem os limites inclusivos.</td><td><a href="06-inspetor-e-modulacao.html#parameter-trigger-sheet">Cap. 6 — Inspector</a></td></tr>
           <tr><td><strong>Pitch (st)</strong></td><td>Afinação/velocidade medida em semitons.</td><td><a href="00-conceitos-basicos.html">Cap. 0</a></td></tr>
-          <tr><td><strong>PMOD</strong></td><td>Modificador de parâmetro embutido (ex.: sensibilidade <code>velocity</code> ou trava <code>hold_during_playback</code>).</td><td><a href="06-inspetor-e-modulacao.html#pmod">Cap. 6</a></td></tr>
+          <tr><td><strong>PMOD</strong></td><td>Termo técnico para modificadores de parâmetro configurados no card do Parâmetro (<code>Seek Up</code>, <code>Seek Down</code>, <code>Velocity</code> e <code>Hold during playback</code>; campos JSON <code>velocity</code> e <code>hold_during_playback</code>).</td><td><a href="06-inspetor-e-modulacao.html#pmod">Cap. 6</a></td></tr>
           <tr><td><strong>Quantização</strong></td><td>Alinhamento de uma transição musical para o próximo <code>BEAT</code> ou <code>BAR</code> (compasso).</td><td><a href="07-deck-inferior-mixer-efeitos.html">Cap. 7</a></td></tr>
           <tr><td><strong>Sample</strong></td><td>Áudio de origem identificado no projeto. Em Audio Assets, veja o caminho em File.</td><td><a href="04-navegador-projeto.html">Cap. 4</a></td></tr>
           <tr><td><strong>Scatterer</strong></td><td>Instrumento que dispara entradas da playlist em intervalos aleatórios, limitado por total e polifonia e com faixa de distância configurável.</td><td><a href="07-deck-inferior-mixer-efeitos.html#aba3-playlist">Cap. 7 — Playlist</a></td></tr>
           <tr><td><strong>Snap</strong></td><td>Imã magnético na timeline que alinha clipes em segundos ou batidas musicais.</td><td><a href="05-timeline-e-waveforms.html">Cap. 5</a></td></tr>
           <tr><td><strong>Snapshot (<code>snapshot:/</code>)</strong></td><td>Predefinição temporária de mixagem (ex.: abafar o jogo na tela de pausa).</td><td><a href="04-navegador-projeto.html">Cap. 4</a></td></tr>
           <tr><td><strong>Sound Size</strong></td><td>Raio aparente da fonte acústica para envolvimento estéreo (envelopment) ao se aproximar.</td><td><a href="09-unity-componentes-inspector.html#emitter">Cap. 9</a></td></tr>
-          <tr><td><strong>Steal Mode</strong></td><td>Política de substituição ao atingir o limite de instâncias de um evento (<code>OLDEST</code>, <code>QUIETEST</code>, <code>NONE</code>).</td><td><a href="06-inspetor-e-modulacao.html">Cap. 6</a></td></tr>
+          <tr><td><strong>Steal Mode</strong></td><td>Política de substituição ao atingir o limite de instâncias de um evento (<code>oldest</code>, <code>quietest</code>, <code>none</code>).</td><td><a href="06-inspetor-e-modulacao.html">Cap. 6</a></td></tr>
           <tr><td><strong>Swatches de Cor</strong></td><td>Paleta de 16 cores para personalização visual e categorização rápida de pistas da timeline.</td><td><a href="05-timeline-e-waveforms.html#cores-faixas">Cap. 5</a></td></tr>
           <tr><td><strong>VCA (<code>vca:/</code>)</strong></td><td><em>Voltage-Controlled Amplifier</em>. Multiplicador de ganho para barramentos associados. Preserva os faders e as rotas.</td><td><a href="14-barramentos-vcas-snapshots.html#vca">VCAs</a></td></tr>
           <tr><td><strong>Waveform</strong></td><td>Representação gráfica poligonal da amplitude da onda sonora ao longo do tempo.</td><td><a href="05-timeline-e-waveforms.html">Cap. 5</a></td></tr>
@@ -65,26 +65,25 @@
       <dl><dt>Bus Route</dt><dd>Destino do áudio de um evento. <a href="14-barramentos-vcas-snapshots.html#barramento">Veja a rota da moeda.</a></dd><dt>Fader</dt><dd>Controle de ganho de um canal ou grupo.</dd><dt>Headroom</dt><dd>Margem entre o pico observado e o limite digital.</dd><dt>Insert</dt><dd>Efeito colocado no caminho do canal.</dd><dt>Parent</dt><dd>Barramento que recebe a saída de um barramento filho.</dd><dt>RMS</dt><dd>Medida da energia do sinal em uma janela. Ajuda a distinguir um pico breve de um som sustentado.</dd><dt>Send e return</dt><dd>Envio paralelo e canal que o recebe. <a href="13-unity-timeline-e-bancos.html#routing">Veja o exemplo de retorno.</a></dd><dt>Wet e dry</dt><dd>Contribuições processada e direta do sinal.</dd></dl>
 
       <h2>Atalhos do OpenAudio Studio</h2>
-      <figure class="callout-figure manual-photo"><div class="callout-stage"><img src="../assets/img/studio-transport.png" alt="Barra superior do Studio"></div><figcaption class="callout-caption">Help e F1 abrem o manual. Os controles de transporte também respondem aos atalhos da tabela.</figcaption></figure>
+      <figure class="callout-figure manual-photo"><div class="callout-stage"><img src="../assets/img/studio-transport.png" alt="Barra superior do Studio"></div><figcaption class="callout-caption">O botão <strong>?</strong> na barra de projeto e a tecla <kbd>F1</kbd> abrem o manual. Os controles de transporte também respondem aos atalhos da tabela.</figcaption></figure>
       <table>
         <thead><tr><th>Atalho</th><th>Função</th></tr></thead>
         <tbody>
-          <tr><td><kbd>F1</kbd></td><td>Abrir o manual offline</td></tr>
+          <tr><td><kbd>F1</kbd></td><td>Abrir o manual offline (ou clicar no botão <strong>?</strong>)</td></tr>
           <tr><td><kbd>Ctrl</kbd> + <kbd>N</kbd></td><td>Criar projeto na pasta escolhida</td></tr>
           <tr><td><kbd>Ctrl</kbd> + <kbd>O</kbd></td><td>Abrir um arquivo de autoria</td></tr>
           <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Salvar a autoria</td></tr>
-          <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>Publicar banco e catálogo</td></tr>
+          <tr><td><kbd>F7</kbd> ou <kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>Publicar banco e catálogo (<code>Build Bank</code>)</td></tr>
           <tr><td><kbd>Espaço</kbd></td><td>Iniciar ou pausar a audição</td></tr>
           <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Desfazer (Undo — até 100 passos)</td></tr>
           <tr><td><kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Refazer (Redo)</td></tr>
           <tr><td><kbd>F2</kbd></td><td>Renomear item selecionado no navegador (com atualização em cascata)</td></tr>
           <tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td>Duplicar item selecionado</td></tr>
           <tr><td><kbd>Del</kbd></td><td>Excluir item selecionado</td></tr>
-          <tr><td><kbd>Ctrl</kbd> + <kbd>`</kbd></td><td>Ocultar ou restaurar todos os painéis secundários (Stage Focus / Maximize Timeline)</td></tr>
           <tr><td><kbd>Shift</kbd> + Arraste</td><td>Ajuste fino de sliders e faders (sensibilidade reduzida em 10x: 0.1 dB / 0.1 st)</td></tr>
           <tr><td>Duplo-clique em Slider</td><td>Restaurar controle para o valor padrão (Default) com registro no histórico de Undo</td></tr>
           <tr><td>Duplo-clique em <code>[EVT]</code></td><td>Navegar para o sub-evento na Timeline através da barra de Breadcrumbs</td></tr>
-          <tr><td><kbd>Esc</kbd></td><td>Fechar imagem ampliada / cancelar edição</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Cancelar arraste de docking e fechar diálogos (<code>AlertWindow</code>) no Studio</td></tr>
         </tbody>
       </table>
 
