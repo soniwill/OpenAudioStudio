@@ -394,6 +394,42 @@ h3 {
   }
 }
 
+.callout-figure--overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.callout-figure--overview .callout-stage {
+  margin: 0;
+  position: sticky;
+  top: 1rem;
+}
+
+.callout-figure--overview .callout-legend {
+  margin-top: 0;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+}
+
+.callout-figure--overview .callout-legend li {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 1120px) {
+  .callout-figure--overview {
+    grid-template-columns: 1fr;
+  }
+
+  .callout-figure--overview .callout-stage {
+    position: static;
+    margin: 0 auto;
+  }
+}
+
 .callout-stage {
   position: relative;
   display: block;
