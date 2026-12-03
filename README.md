@@ -2,7 +2,7 @@
 
 Middleware de áudio adaptativo open-source para jogos: motor nativo em C++17 com ABI C (**OpenAudioEngine**), editor visual de autoria e prévia em JUCE (**OpenAudio Studio**), pacote de integração **Unity** com a demo 3D em primeira pessoa **AudioPlayground** e [servidor MCP local](docs/specs/mcp-server-guide.md) para automação.
 
-- **[Baixar v0.1.0 (Windows x64)](https://github.com/soniwill/OpenAudioStudio/releases/tag/v0.1.0)** — executáveis portáteis prontos para testar sem compilar
+- **[Baixar v0.1.1 (Windows x64)](https://github.com/soniwill/OpenAudioStudio/releases/tag/v0.1.1)** — executáveis portáteis prontos para testar sem compilar
 - **[Manual Online (Studio + Unity)](https://soniwill.github.io/OpenAudioStudio/manual/)** — guia completo em português com exemplos passo a passo
 - **[Servidor MCP e Automação](docs/specs/mcp-server-guide.md)** — controle programático e inspeção de interface
 
@@ -10,26 +10,26 @@ Middleware de áudio adaptativo open-source para jogos: motor nativo em C++17 co
 
 ## Teste em 2 minutos (Windows x64)
 
-Não é necessário compilar código nem ter a Unity instalada para testar o editor e a demo 3D. Baixe o pacote desejado na [Release v0.1.0](https://github.com/soniwill/OpenAudioStudio/releases/tag/v0.1.0):
+Não é necessário compilar código nem ter a Unity instalada para testar o editor e a demo 3D. Baixe o pacote desejado na [Release v0.1.1](https://github.com/soniwill/OpenAudioStudio/releases/tag/v0.1.1):
 
-| Arquivo na Release `v0.1.0` | Para que serve | Como executar |
+| Arquivo na Release `v0.1.1` | Para que serve | Como executar |
 | --- | --- | --- |
-| `OpenAudioStudio-v0.1.0-windows-x64.zip` (~19,7 MB) | **Editor visual portátil (`OpenAudio Studio.exe`)**, `oae_audio.dll`, `oae_bankc.exe`, manual offline (`F1` / `?`) e projetos de exemplo | Extraia o ZIP e abra `OpenAudio Studio.exe`. Ele já carrega `example_project/project.json` pronto para dar **Play**; você também pode abrir `example_project/audio-playground/playground_project.json` ou `playground_vo_project.json`. |
-| `OpenAudioStudio-AudioPlayground-v0.1.0-windows-x64.zip` (~37,9 MB) | **Demo 3D jogável sem Unity (`AudioPlayground.exe`)** com passos por superfície, áudio 3D direcional, música adaptativa, Scatterer, Snapshot de caverna e diálogo | Extraia o ZIP completo e abra `AudioPlayground.exe`. Use **WASD** + mouse para andar; **1/2/3** trocam o piso; **C** combate; **F** floresta; **V** caverna; **E** dispara as falas. |
-| `OpenAudioUnity-v0.1.0-windows-x64.zip` (~566 KB) | **Pacote Unity (`com.openaudio.core`)** com a DLL nativa Windows x64 já incluída | Extraia em uma pasta do projeto e importe no Unity via **Window → Package Manager → Add package from disk** (`com.openaudio.core/package.json`). |
-| `OpenAudioStudio-v0.1.0-source.zip` (~38,2 MB) | **Código-fonte completo** com JUCE fixado e fontes de áudio da demo (`SHA256SUMS.txt` disponível para conferência) | Opcional para auditoria de código, conformidade AGPL-3.0 ou compilação offline. |
+| `OpenAudioStudio-v0.1.1-windows-x64.zip` (~19,7 MB) | **Editor visual portátil (`OpenAudio Studio.exe`)**, `oae_audio.dll`, `oae_bankc.exe`, manual offline (`F1` / `?`) e projetos de exemplo | Extraia o ZIP e abra `OpenAudio Studio.exe`. Ele já carrega `example_project/project.json` pronto para dar **Play**; você também pode abrir `example_project/audio-playground/playground_project.json` ou `playground_vo_project.json`. |
+| `OpenAudioStudio-AudioPlayground-v0.1.1-windows-x64.zip` (~37,9 MB) | **Demo 3D jogável sem Unity (`AudioPlayground.exe`)** com passos por superfície, áudio 3D direcional, música adaptativa, Scatterer, Snapshot de caverna e diálogo | Extraia o ZIP completo e abra `AudioPlayground.exe`. Use **WASD** + mouse para andar; **1/2/3** trocam o piso; **C** combate; **F** floresta; **V** caverna; **E** dispara as falas. |
+| `OpenAudioUnity-v0.1.1-windows-x64.zip` (~566 KB) | **Pacote Unity (`com.openaudio.core`)** com a DLL nativa Windows x64 já incluída | Extraia em uma pasta do projeto e importe no Unity via **Window → Package Manager → Add package from disk** (`com.openaudio.core/package.json`). |
+| `OpenAudioStudio-v0.1.1-source.zip` (~38,2 MB) | **Código-fonte completo** com JUCE fixado e fontes de áudio da demo (`SHA256SUMS.txt` disponível para conferência) | Opcional para auditoria de código, conformidade AGPL-3.0 ou compilação offline. |
 
 ### Requisitos e avisos para o primeiro teste
 
-- **Sistema operacional:** os binários pré-compilados da `v0.1.0` atendem exclusivamente **Windows x64**.
+- **Sistema operacional:** os binários pré-compilados da `v0.1.1` atendem exclusivamente **Windows x64**.
 - **Visual C++ Redistributable:** `OpenAudio Studio.exe`, `oae_audio.dll` e `oae_bankc.exe` dependem do [Microsoft Visual C++ 2015–2022 Redistributable (x64)](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). Instale-o caso o Windows informe ausência de `MSVCP140.dll` ou `VCRUNTIME140.dll`.
-- **Windows Defender SmartScreen:** os executáveis da `v0.1.0` não possuem assinatura digital. Caso apareça *"O Windows protegeu o computador"*, clique em **Mais informações → Executar assim mesmo** e confira os hashes em `SHA256SUMS.txt`.
-- **Live-Linking (Studio ↔ Unity):** a conexão em tempo real na porta `127.0.0.1:7450` funciona no **Unity Editor** ou em **Development Builds** (`#if UNITY_EDITOR || DEVELOPMENT_BUILD`). A demo portátil `AudioPlayground.exe` da `v0.1.0` é compilada sem modo Development e exibe status desconectado na tela.
+- **Windows Defender SmartScreen:** os executáveis da `v0.1.1` não possuem assinatura digital. Caso apareça *"O Windows protegeu o computador"*, clique em **Mais informações → Executar assim mesmo** e confira os hashes em `SHA256SUMS.txt`.
+- **Live-Linking (Studio ↔ Unity):** a conexão em tempo real na porta `127.0.0.1:7450` funciona no **Unity Editor** ou em **Development Builds** (`#if UNITY_EDITOR || DEVELOPMENT_BUILD`). A demo portátil `AudioPlayground.exe` da `v0.1.1` é compilada sem modo Development e exibe status desconectado na tela.
 - **Manual offline no Studio:** ao abrir `OpenAudio Studio.exe`, pressione **`F1`** ou clique em **`?`** para abrir o manual completo no navegador sem depender de internet.
 
 ### Instalar o pacote na Unity
 
-1. Extraia `OpenAudioUnity-v0.1.0-windows-x64.zip` para uma pasta que você possa manter junto ao projeto. No Unity, abra **Window → Package Manager**, selecione **Add package from disk** e escolha `com.openaudio.core/package.json`.
+1. Extraia `OpenAudioUnity-v0.1.1-windows-x64.zip` para uma pasta que você possa manter junto ao projeto. No Unity, abra **Window → Package Manager**, selecione **Add package from disk** e escolha `com.openaudio.core/package.json`.
 2. Publique um banco no OpenAudio Studio (`Ctrl+B`) e copie o `.bank` e o respectivo `.bank.catalog.json` para `Assets/StreamingAssets/` do seu jogo.
 3. Adicione `OaeAudioManager` e `StudioBankLoader` à cena, configure o nome do banco no carregador e escolha um evento com `StudioEventEmitter`. Veja o [exercício de primeiro som no manual online](https://soniwill.github.io/OpenAudioStudio/manual/chapters/09-unity-componentes-inspector.html#primeiro-som).
 

@@ -68,6 +68,7 @@ private:
     BrowserTab activeTab_{ BrowserTab::Events };
     std::array<std::unique_ptr<DockTabButton>, 4> tabButtons_;
     juce::TextEditor searchBox_{ "search" };
+    juce::TextButton addButton_{ "+" };
     juce::TreeView treeView_;
     std::unique_ptr<BrowserTreeItem> rootItem_;
     juce::Label paramsHeaderLabel_{ "params_header", "PROJECT PARAMETERS (0)" };

@@ -50,7 +50,7 @@
         <li>Abra a cópia de <code>example_project/project.json</code>, selecione a moeda e confira <strong>Bus Route</strong> em <code>bus:/sfx</code>. Abra <strong>Mixer Deck</strong>. Ative <strong>Loop</strong> para repetir a audição e dê <strong>Play</strong>. Observe sfx e Master a cada disparo.</li>
         <li>Abaixe o fader de <strong>sfx</strong> de <code>0 dB</code> para <code>-6 dB</code>. A amplitude do sinal nesse estágio cai para aproximadamente a metade. Restaure o fader e faça a mesma mudança em <strong>music</strong>. A moeda continua no caminho de sfx. Restaure music.</li>
         <li>Teste <strong>M</strong> em sfx para silenciar e clique de novo para voltar. <strong>S</strong> ativa Solo para isolar um barramento durante a audição. Com uma fonte em reprodução, procure atividade em seu barramento e no Master.</li>
-        <li>Pare. Na aba <strong>Buses</strong> do Navegador, clique com o <strong>botão direito</strong> e escolha <strong>New Bus</strong>; renomeie <code>bus:/new_bus</code> para <code>bus:/ui</code> e confira <strong>Parent</strong> em <code>bus:/</code>. No evento da moeda, troque <strong>Bus Route</strong> para <code>bus:/ui</code>. Toque e veja a atividade passar de sfx para ui. Devolva a moeda a <code>bus:/sfx</code> ao terminar.</li>
+        <li>Pare. Na aba <strong>Buses</strong> do Navegador, clique no botão <strong>+</strong> ao lado da busca (ou clique com o <strong>botão direito</strong>) e escolha <strong>New Bus</strong>; renomeie <code>bus:/new_bus</code> para <code>bus:/ui</code> e confira <strong>Parent</strong> em <code>bus:/</code>. No evento da moeda, troque <strong>Bus Route</strong> para <code>bus:/ui</code>. Toque e veja a atividade passar de sfx para ui. Devolva a moeda a <code>bus:/sfx</code> ao terminar.</li>
       </ol>
       <p>Use o fader do Mixer Deck para comparar níveis em audição. Para gravar o ganho de autoria do barramento, selecione-o na árvore e edite <strong>Volume</strong> no Inspetor antes de salvar e publicar. Confira esse valor ao reabrir e depois no jogo.</p>
 
@@ -72,7 +72,7 @@
         <li>Na Unity, use <a href="10-unity-api-csharp-e-live.html#mix">o exercício do menu de volume</a> para controlar o grupo pela API.</li></ol>
 
       <h3>Crie um grupo e indique seus membros</h3>
-      <p>Na aba <strong>Buses</strong> do Navegador, clique com o <strong>botão direito</strong>, escolha <strong>New VCA</strong> e pressione <kbd>F2</kbd> para mudar o caminho. Um VCA novo começa com listas vazias. Neste build, o Inspetor mostra o caminho e a associação é feita no JSON. Salve e feche o Studio. Edite a entrada correspondente na lista <code>vcas</code> e use <code>buses</code> para indicar os barramentos que receberão o ganho. O exemplo abaixo usa barramentos presentes em um projeto novo. Preserve outras entradas da lista, reabra, publique e teste.</p>
+      <p>Na aba <strong>Buses</strong> do Navegador, clique no botão <strong>+</strong> ao lado da busca (ou clique com o <strong>botão direito</strong>), escolha <strong>New VCA</strong> e pressione <kbd>F2</kbd> para mudar o caminho. Um VCA novo começa com listas vazias. Neste build, o Inspetor mostra o caminho e a associação é feita no JSON. Salve e feche o Studio. Edite a entrada correspondente na lista <code>vcas</code> e use <code>buses</code> para indicar os barramentos que receberão o ganho. O exemplo abaixo usa barramentos presentes em um projeto novo. Preserve outras entradas da lista, reabra, publique e teste.</p>
       <pre><code>"vcas": [
   {
     "path": "vca:/game_audio",

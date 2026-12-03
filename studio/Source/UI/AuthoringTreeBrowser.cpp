@@ -271,6 +271,11 @@ AuthoringTreeBrowser::AuthoringTreeBrowser(AuthoringModel& model)
     searchBox_.setColour(juce::TextEditor::textColourId, juce::Colour(OaeTheme::Colors::textPrimary));
     searchBox_.setColour(juce::TextEditor::outlineColourId, juce::Colour(OaeTheme::Colors::borderSubtle));
 
+    addAndMakeVisible(addButton_);
+    addButton_.setComponentID("btn_browser_add");
+    addButton_.setTooltip("New item or import audio (active tab)");
+    addButton_.onClick = [this]() { show_tab_context_menu(); };
+
     addAndMakeVisible(treeView_);
     treeView_.setComponentID("browser_tree_view");
     treeView_.setDefaultOpenness(true);
@@ -331,6 +336,8 @@ void AuthoringTreeBrowser::resized()
     }
 
     auto searchRow = area.removeFromTop(34).reduced(6, 4);
+    addButton_.setBounds(searchRow.removeFromRight(26));
+    searchRow.removeFromRight(4);
     searchBox_.setBounds(searchRow);
 
     int paramCount = 0;

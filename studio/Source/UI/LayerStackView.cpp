@@ -1175,7 +1175,7 @@ void LayerStackView::paint(juce::Graphics& g)
                 const auto [domMin, domMax] = model_.get_parameter_domain(event_path_, m.param_scope, m.param_name);
                 const double liveVal = domMin + norm * (domMax - domMin);
                 g.setColour(juce::Colour(OaeTheme::Colors::accentCyan));
-                g.drawText(juce::String::formatted("Cursor ao vivo: $%s = %.2f", m.param_name.c_str(), liveVal),
+                g.drawText(juce::String("Cursor ao vivo: $") + juce::String::fromUTF8(m.param_name.c_str()) + " = " + juce::String(liveVal, 2),
                            juce::Rectangle<float>(barLeft + 180.0f, static_cast<float>(rightHeader.getY()),
                                                   std::max(0.0f, barRight - (barLeft + 180.0f)),
                                                   static_cast<float>(rightHeader.getHeight())),

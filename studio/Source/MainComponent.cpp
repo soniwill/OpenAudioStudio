@@ -1261,6 +1261,10 @@ bool MainComponent::keyPressed(const juce::KeyPress& key)
         open_help();
         return true;
     }
+    if (key == juce::KeyPress('`', juce::ModifierKeys::commandModifier, 0)) {
+        toggle_hide_all();
+        return true;
+    }
     if (key == juce::KeyPress('n', juce::ModifierKeys::commandModifier, 0)) {
         new_project();
         return true;

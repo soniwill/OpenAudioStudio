@@ -32,7 +32,7 @@ juce::String make_sample_metadata_line(AuthoringModel& model, const nlohmann::js
                           : (reader->numChannels == 2) ? "Stereo"
                                                        : (juce::String(reader->numChannels) + "ch");
     const double durSec = static_cast<double>(reader->lengthInSamples) / reader->sampleRate;
-    juce::String line = juce::String::formatted("%.1f kHz | %s | %.1fs", kHz, ch.toRawUTF8(), durSec);
+    juce::String line = juce::String(kHz, 1) + " kHz | " + ch + " | " + juce::String(durSec, 1) + "s";
 
     if (ev.contains("logic_items") && ev["logic_items"].is_array()) {
         bool hasTempo = false;

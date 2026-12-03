@@ -81,6 +81,22 @@ void register_shell_contracts(std::vector<UiControlContract>& out)
                 return ContractResult::fail(FailureCode::ViewMismatch, "btn_workspace_menu item 5 did not reset layout");
             }
 
+            const juce::KeyPress hideAllKey('`', juce::ModifierKeys::commandModifier, 0);
+            if (!ctx.mainComp.keyPressed(hideAllKey)) {
+                return ContractResult::fail(FailureCode::ViewMismatch, "Ctrl+` keyPressed was not handled by MainComponent");
+            }
+            UiInteractionDriver::drain_messages(2);
+            if (!ctx.mainComp.docking_layout().are_all_panels_hidden()) {
+                return ContractResult::fail(FailureCode::ViewMismatch, "Ctrl+` did not hide all panels");
+            }
+            if (!ctx.mainComp.keyPressed(hideAllKey)) {
+                return ContractResult::fail(FailureCode::ViewMismatch, "Second Ctrl+` keyPressed was not handled by MainComponent");
+            }
+            UiInteractionDriver::drain_messages(2);
+            if (ctx.mainComp.docking_layout().are_all_panels_hidden()) {
+                return ContractResult::fail(FailureCode::ViewMismatch, "Second Ctrl+` did not restore all panels");
+            }
+
             return ContractResult::ok();
         }
     });
@@ -235,6 +251,7 @@ void register_shell_contracts(std::vector<UiControlContract>& out)
             "btn_browser_tab_buses",
             "btn_browser_tab_assets",
             "browser_search_box",
+            "btn_browser_add",
             "browser_tree_view",
             "browser_params_list"
         },
@@ -275,6 +292,20 @@ void register_shell_contracts(std::vector<UiControlContract>& out)
             if (!pf.ok) return ContractResult::from_preflight(pf, "browser_tree_view");
             if (ctx.mainComp.authoring_model().get_event_paths().size() == eventsBefore + 1) {
                 ctx.mainComp.authoring_model().undo();
+            }
+
+            auto* addBtn = ctx.find_as<juce::Button>("btn_browser_add");
+            if (addBtn == nullptr) return ContractResult::fail(FailureCode::ViewMismatch, "btn_browser_add not found");
+            const size_t eventsBeforeAdd = ctx.mainComp.authoring_model().get_event_paths().size();
+            UiTestDialogSeam::enqueue_popup_result(1);
+            pf = UiInteractionDriver::click(*addBtn);
+            if (!pf.ok) return ContractResult::from_preflight(pf, "btn_browser_add");
+            if (ctx.mainComp.authoring_model().get_event_paths().size() != eventsBeforeAdd + 1) {
+                return ContractResult::fail(FailureCode::ModelMismatch, "btn_browser_add menu via seam did not create event");
+            }
+            if (!ctx.mainComp.authoring_model().undo() ||
+                ctx.mainComp.authoring_model().get_event_paths().size() != eventsBeforeAdd) {
+                return ContractResult::fail(FailureCode::UndoMismatch, "Undo after btn_browser_add creation failed");
             }
 
             auto* paramsList = ctx.find("browser_params_list");

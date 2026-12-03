@@ -22,7 +22,7 @@
 
       <ol>
 <li>Com Audio Manager e banco carregado, prepare uma Timeline Asset ligada a um Playable Director na cena.</li>
-<li>No editor da Timeline, clique com o botão direito na lista de faixas e adicione a faixa <strong>Oae Event Track</strong> (classe <code>OaeEventTrack</code>). Arraste ou crie um clipe <code>OaeEventClip</code> na faixa. No Inspector do clipe, escolha um evento incluído no banco carregado — por exemplo <code>event:/sfx/coin</code> se publicou o projeto de exemplo — e posicione o clipe em <code>1 s</code>.</li>
+<li>No editor da Timeline, clique com o botão direito na lista de faixas e adicione a faixa <strong>Audio (OAE)</strong> (classe <code>OaeEventTrack</code>). Arraste ou crie um clipe <code>OaeEventClip</code> na faixa. No Inspector do clipe, escolha um evento incluído no banco carregado — por exemplo <code>event:/sfx/coin</code> se publicou o projeto de exemplo — e posicione o clipe em <code>1 s</code>.</li>
 <li>Entre em Play Mode e inicie o Director. O evento deve disparar exatamente quando o playhead da sequência entrar no clipe (<code>OnClipEnter()</code>). Mova o clipe para <code>2 s</code> na régua e confirme que o disparo acompanha a nova posição; teste também o controle <strong>Volume</strong> do Inspector em <code>1</code> e <code>0.5</code> para confirmar a atenuação de 6 dB.</li>
 <li>Com um evento sustentado (como <code>event:/music/theme</code> ou <code>event:/sfx/charge_sustain_async</code>), compare o campo <strong>Stop Mode</strong>:
   <ul>

@@ -90,6 +90,7 @@ namespace OpenAudio
         public AnimationCurve curve;
     }
 
+    [TrackName("Audio (OAE)")]
     [TrackColor(0.15f, 0.72f, 0.85f)]
     [TrackClipType(typeof(OaeEventClip))]
     public class OaeEventTrack : TrackAsset
